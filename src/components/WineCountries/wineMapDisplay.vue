@@ -89,12 +89,12 @@ const NON_CLICKABLE_FILL = 'transparent'
 /* Areas are drawn as a light tint plus a stroke — never a solid accent fill.
  * The values come from the Classical ramps declared in src/assets/main.css. */
 const AREA_TOKENS = {
-  baseFill: '--accent-100',
-  baseStroke: '--accent-500',
-  hoverFill: '--accent-200',
-  hoverStroke: '--accent-600',
-  selectedFill: '--accent-200',
-  selectedStroke: '--accent-700',
+  baseFill: '--map-claret-100',
+  baseStroke: '--map-claret-400',
+  hoverFill: '--map-claret-200',
+  hoverStroke: '--map-claret-500',
+  selectedFill: '--map-claret-200',
+  selectedStroke: '--map-claret-700',
   inertStroke: '--neutral-400',
 } as const
 

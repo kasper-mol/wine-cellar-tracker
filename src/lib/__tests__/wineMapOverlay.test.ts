@@ -188,7 +188,7 @@ describe('styleOverlay: places', () => {
     const host = mount('places', places)
     styleOverlay(host, { kind: 'places', elements: rows })
 
-    expect(css(host, '#ov-places-d1', 'fill')).toBe('var(--accent-700)')
+    expect(css(host, '#ov-places-d1', 'fill')).toBe('var(--map-claret-700)')
     expect(css(host, '#ov-places-t1', 'fill')).toBe('var(--neutral-700)')
     expect(css(host, '#ov-places-t1', 'font-family')).toBe('var(--font-heading)')
     expect(css(host, '#ov-places-t1', 'paint-order')).toBe('stroke')
@@ -232,7 +232,7 @@ describe('styleOverlay: places', () => {
     styleOverlay(host, { kind: 'places', elements: [rows[0] as WineMapLayerElementDto] })
 
     expect(css(host, '#ov-places-d2', 'visibility')).toBeNull()
-    expect(css(host, '#ov-places-d2', 'fill')).toBe('var(--accent-700)')
+    expect(css(host, '#ov-places-d2', 'fill')).toBe('var(--map-claret-700)')
   })
 
   it('scales non-circular dots with a transform unless they already have one', () => {

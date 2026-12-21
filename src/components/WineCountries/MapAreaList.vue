@@ -16,7 +16,7 @@ defineEmits<{
 
 <template>
   <div>
-    <p class="text-[11px] uppercase tracking-[0.18em] text-accent-700">
+    <p class="text-[11px] uppercase tracking-[0.18em] text-claret-600">
       Areas &nbsp;·&nbsp; {{ items.length }}
     </p>
 
@@ -24,8 +24,8 @@ defineEmits<{
       <li v-for="item in items" :key="item.id" class="break-inside-avoid">
         <button
           type="button"
-          class="group flex w-full items-baseline justify-between gap-2 border-b border-border py-2 text-left font-heading text-[19px] leading-tight transition-colors hover:text-accent-700 max-lg:min-h-12 max-lg:items-center max-lg:py-3"
-          :class="{ 'text-accent-700': activeId === item.id }"
+          class="group flex w-full items-baseline justify-between gap-2 border-b border-border py-2 text-left font-heading text-[19px] leading-tight transition-colors hover:text-claret-600 max-lg:min-h-12 max-lg:items-center max-lg:py-3"
+          :class="{ 'text-claret-600': activeId === item.id }"
           @mouseenter="$emit('hover', item.id)"
           @mouseleave="$emit('hover', null)"
           @focus="$emit('hover', item.id)"
@@ -35,7 +35,7 @@ defineEmits<{
           <span>{{ item.displayName }}</span>
           <span
             aria-hidden="true"
-            class="font-body text-xs text-foreground/30 transition-colors group-hover:text-accent-700"
+            class="font-body text-xs text-foreground/30 transition-colors group-hover:text-claret-600"
           >
             →
           </span>

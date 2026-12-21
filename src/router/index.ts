@@ -36,6 +36,10 @@ import FoodPairingBaseline from '@/pages/manage/food-pairing/baseline.vue'
 import FoodPairingPresets from '@/pages/manage/food-pairing/presets.vue'
 import FoodPairingSearches from '@/pages/manage/food-pairing/searches.vue'
 
+import WineListManagePage from '@/pages/manage/WineListPage.vue'
+
+import WinesToTryPage from '@/pages/WinesToTryPage.vue'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -214,6 +218,16 @@ const router = createRouter({
       path: '/manage/food-pairing/searches',
       name: 'food-pairing-searches',
       component: FoodPairingSearches,
+    },
+    {
+      path: '/wines-to-try',
+      name: 'wines-to-try',
+      component: WinesToTryPage,
+    },
+    {
+      path: '/manage/wine-list',
+      name: 'wine-list-manage',
+      component: WineListManagePage,
     },
     {
       path: '/manage/wine-maps/:id',

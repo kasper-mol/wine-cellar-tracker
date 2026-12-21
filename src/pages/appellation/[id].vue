@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WineListSection from '@/components/wineList/WineListSection.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -263,6 +264,8 @@ onMounted(async () => {
         </article>
       </div>
     </section>
+
+    <WineListSection :scope="{ appellationId: appellation.id }" />
 
     <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" />
   </div>

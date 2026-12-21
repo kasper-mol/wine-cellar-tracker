@@ -18,14 +18,35 @@ const router = useRouter()
 
 /** A route is active for its whole subtree — Countries stays marked on
  * /country/:id, The Cellar on the add-wine route. */
-const links = [
+interface NavLink {
+  label: string
+  to: string
+  prefixes: string[]
+  exact?: boolean
+  /** Only for signed-in users */
+  account?: boolean
+  /** Which of the two wine list views the link stands for */
+  mine?: boolean
+}
+
+const allLinks: NavLink[] = [
   { label: 'The Cellar', to: '/', prefixes: ['/cellar'], exact: true },
   { label: 'Countries', to: '/countries', prefixes: ['/countries', '/country/'] },
   { label: 'Regions', to: '/regions', prefixes: ['/regions', '/region/'] },
   { label: 'Appellations', to: '/appellations', prefixes: ['/appellations', '/appellation/'] },
   { label: 'Flavours', to: '/flavors', prefixes: ['/flavors'] },
   { label: 'Pairing', to: '/pairing', prefixes: ['/pairing'] },
+  { label: 'Wine list', to: '/wines-to-try', prefixes: ['/wines-to-try'], account: true, mine: false },
+  {
+    label: 'My list',
+    to: '/wines-to-try?view=mine',
+    prefixes: ['/wines-to-try'],
+    account: true,
+    mine: true,
+  },
 ]
+
+const links = computed(() => allLinks.filter((link) => !link.account || authStore.isLoggedIn))
 
 const manageLinks = [
   { label: 'Users', to: '/manage/users' },
@@ -38,13 +59,15 @@ const manageLinks = [
   { label: 'Wine maps', to: '/manage/wine-maps' },
   { label: 'Drinking window', to: '/manage/drinking-window' },
   { label: 'Food pairing', to: '/manage/food-pairing' },
+  { label: 'Wine list', to: '/manage/wine-list' },
 ]
 
 const linkClass =
   'h-[34px] inline-flex items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors'
 
-function isActive(link: (typeof links)[number]) {
+function isActive(link: NavLink) {
   const path = route.path
+  if (link.mine !== undefined && link.mine !== (route.query.view === 'mine')) return false
   if (link.exact && path === link.to) return true
   return link.prefixes.some((prefix) => path === prefix || path.startsWith(prefix))
 }

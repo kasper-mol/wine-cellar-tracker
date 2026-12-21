@@ -186,7 +186,7 @@ const missingNote = computed(() =>
 
 <template>
   <article>
-    <p class="text-[11px] uppercase tracking-[0.18em] text-accent-700">{{ kicker }}</p>
+    <p class="text-[11px] uppercase tracking-[0.18em] text-claret-600">{{ kicker }}</p>
     <h3 class="mt-1 font-heading text-[34px] font-normal leading-[1.05]">{{ title }}</h3>
 
     <p v-if="appellation?.pronunciation" class="mt-1 text-sm italic text-foreground/[0.58]">
@@ -236,7 +236,7 @@ const missingNote = computed(() =>
         <li v-for="item in listing.items" :key="item.id" class="border-b border-border">
           <RouterLink
             :to="item.to"
-            class="group flex items-baseline justify-between gap-3 py-1.5 font-heading text-[19px] transition-colors hover:text-accent-700"
+            class="group flex items-baseline justify-between gap-3 py-1.5 font-heading text-[19px] transition-colors hover:text-claret-600"
           >
             <span>{{ item.name }}</span>
             <span v-if="item.meta" class="num font-body text-xs text-foreground/[0.55]">
@@ -257,7 +257,7 @@ const missingNote = computed(() =>
     <RouterLink
       v-if="link"
       :to="link.to"
-      class="mt-5 inline-block text-sm text-accent-700 underline-offset-4 transition-colors hover:text-accent-800 hover:underline"
+      class="mt-5 inline-block text-sm text-claret-600 underline-offset-4 transition-colors hover:text-claret-700 hover:underline"
     >
       {{ link.label }} →
     </RouterLink>

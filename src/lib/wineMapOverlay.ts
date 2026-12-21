@@ -18,7 +18,7 @@ import type { WineMapLayerElementDto, WineMapOverlayKind } from '@/types/wineMap
 const WATER_FILL = 'var(--water-300)'
 const WATER_STROKE = 'var(--water-500)'
 const WATER_TEXT = 'var(--water-700)'
-const PLACE_DOT = 'var(--accent-700)'
+const PLACE_DOT = 'var(--map-claret-700)'
 const PLACE_TEXT = 'var(--neutral-700)'
 const HALO = 'hsl(var(--background))'
 const FONT = 'var(--font-heading)'

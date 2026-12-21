@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WineListSection from '@/components/wineList/WineListSection.vue'
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -98,5 +99,7 @@ function navigateToRegion(regionId: string) {
       :regions="countryRegions"
       @select-region="navigateToRegion"
     />
+
+    <WineListSection :scope="{ countryId: country.id }" />
   </div>
 </template>

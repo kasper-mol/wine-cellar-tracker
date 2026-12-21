@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WineListSection from '@/components/wineList/WineListSection.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -107,6 +108,8 @@ function navigateToAppellation(appellationId: string) {
       :appellations="regionAppellations"
       @select-appellation="navigateToAppellation"
     />
+
+    <WineListSection :scope="{ regionId: region.id }" />
 
     <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" />
   </div>
