@@ -4,7 +4,6 @@ import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Trash2 } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -111,7 +110,7 @@ function formatDate(iso: string) {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Unmatched searches</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Unmatched searches</h1>
       <p class="mt-1 text-muted-foreground">
         What people typed that the vocabulary couldn’t read, most-asked first. This is how the
         vocabulary grows from real use: add the phrase as a synonym of an existing tag, or add a new
@@ -122,16 +121,16 @@ function formatDate(iso: string) {
 
     <FeedbackBanner :feedback="feedback" />
 
-    <Card>
-      <CardHeader>
-        <CardTitle>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">
           Backlog
           <span class="text-base font-normal text-muted-foreground">
             ({{ unmatchedQueries.length }})
           </span>
-        </CardTitle>
-      </CardHeader>
-      <CardContent class="space-y-3">
+        </h2>
+      </div>
+      <div class="space-y-3">
         <Button variant="secondary" size="sm" :disabled="searchQueriesLoading" @click="load">
           {{ searchQueriesLoading ? 'Loading…' : 'Refresh' }}
         </Button>
@@ -205,7 +204,7 @@ function formatDate(iso: string) {
             </TableRow>
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
 </template>

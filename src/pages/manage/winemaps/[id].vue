@@ -719,7 +719,7 @@ watch(
       <FeedbackBanner :feedback="overlayFeedback" />
       <p
         v-if="svgError"
-        class="border-l-2 border-destructive py-1.5 pl-3 text-[13px] text-destructive"
+        class="rounded-md bg-destructive/[0.08] px-3 py-1.5 text-[13px] text-destructive"
       >
         {{ svgError }}
       </p>

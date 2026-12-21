@@ -16,10 +16,10 @@ function submit() {
 
 <template>
   <section
-    class="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border pb-6"
+    class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-card p-5"
     aria-label="Food and wine pairing"
   >
-    <h2 class="font-heading text-[24px] font-normal">What are you drinking with dinner?</h2>
+    <h2 class="text-[20px] leading-tight">What are you drinking with dinner?</h2>
     <form class="flex min-w-0 flex-1 basis-[320px] gap-2" role="search" @submit.prevent="submit">
       <Input
         v-model="query"

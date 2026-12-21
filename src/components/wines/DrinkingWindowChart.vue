@@ -23,6 +23,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 'update:open': [value: boolean] }>()
 
+const totalLabels = computed(() => props.rows.length + props.unmappedCount)
+
 const T0 = computed(() =>
   Math.min(2005, ...props.rows.map((row) => row.enter).filter((year) => Number.isFinite(year))),
 )
@@ -61,100 +63,97 @@ const legend = computed(() =>
 </script>
 
 <template>
-  <section class="mb-8">
-    <div class="mb-4 flex flex-wrap items-baseline gap-3">
-      <span class="num font-heading text-[13px] tracking-[0.16em] text-primary">II.</span>
-      <h2 class="font-heading text-[34px] font-normal">Drinking windows</h2>
-      <span class="ml-auto text-xs text-foreground/50">
-        Each rule spans the estimated window; the gold mark is today
+  <section aria-labelledby="win-h">
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      <h2 id="win-h" class="text-[28px] leading-tight">Drinking windows</h2>
+      <span class="num text-[13px] font-medium text-text-3">
+        {{ rows.length }} of {{ totalLabels }} labels
       </span>
-      <Button variant="ghost" size="sm" @click="emit('update:open', !open)">
-        {{ open ? 'Hide' : 'Show' }}
-      </Button>
+      <div class="ml-auto flex items-center gap-2">
+        <RouterLink
+          v-if="unmappedCount"
+          to="/manage/drinking-window"
+          class="text-[13px] text-text-3 hover:underline"
+        >
+          {{ unmappedCount }} label{{ unmappedCount === 1 ? '' : 's' }} need mapping
+        </RouterLink>
+        <Button variant="ghost" size="sm" type="button" @click="emit('update:open', !open)">
+          {{ open ? 'Hide' : 'Show' }}
+        </Button>
+      </div>
     </div>
 
     <template v-if="open">
-      <div
-        v-if="bars.length"
-        class="grid grid-cols-[250px_1fr] border-y border-border max-lg:grid-cols-[150px_1fr] max-sm:grid-cols-1"
-      >
-        <div class="border-r border-border" />
-        <div class="relative h-[26px]">
-          <span
-            v-for="decade in decades"
-            :key="decade.year"
-            class="num absolute top-1.5 -translate-x-1/2 text-[11px] tracking-[0.08em] text-foreground/45"
-            :style="{ left: decade.left }"
-          >
-            {{ decade.year }}
-          </span>
-        </div>
-
-        <template v-for="row in bars" :key="row.id">
+      <div class="rounded-lg bg-card px-4 pb-4 pt-3 overflow-x-auto">
+        <div class="min-w-[760px]">
           <div
-            class="flex items-baseline gap-2 border-r border-t border-border py-[9px] pr-3 max-sm:border-r-0 max-sm:pb-0"
+            v-if="bars.length"
+            class="grid grid-cols-[240px_1fr] max-lg:grid-cols-[150px_1fr]"
           >
-            <span
-              class="num w-[34px] shrink-0 text-xs text-foreground/45 max-lg:hidden max-sm:inline"
-            >
-              {{ row.vintage || 'NV' }}
-            </span>
-            <span class="truncate text-[13px]">{{ row.name }}</span>
+            <div />
+            <div class="relative h-6">
+              <span
+                v-for="decade in decades"
+                :key="decade.year"
+                class="num absolute top-0.5 -translate-x-1/2 text-xs text-stone-500"
+                :style="{ left: decade.left }"
+              >
+                {{ decade.year }}
+              </span>
+              <span
+                class="absolute top-0.5 -translate-x-1/2 rounded bg-card px-1 text-[11px] font-semibold text-gold-700"
+                :style="{ left: nowLeft }"
+              >
+                Today
+              </span>
+            </div>
+
+            <template v-for="row in bars" :key="row.id">
+              <div class="flex items-baseline gap-2 rounded-md px-3 py-[7px] hover:bg-stone-100">
+                <span class="num w-9 shrink-0 text-[13px] text-text-3">
+                  {{ row.vintage || 'NV' }}
+                </span>
+                <span class="truncate text-sm">{{ row.name }}</span>
+              </div>
+              <div class="relative min-h-[34px] rounded-md hover:bg-stone-100">
+                <span
+                  v-for="decade in decades"
+                  :key="`grid-${row.id}-${decade.year}`"
+                  class="absolute inset-y-0 w-px bg-border"
+                  :style="{ left: decade.left }"
+                />
+                <span
+                  class="absolute -top-1 bottom-0 w-0.5 rounded-full bg-highlight"
+                  :style="{ left: nowLeft }"
+                />
+                <span
+                  class="absolute top-[11px] h-3 rounded-sm"
+                  :style="{ left: row.left, width: row.width, background: row.color }"
+                />
+                <span
+                  class="num absolute top-[9px] whitespace-nowrap rounded bg-card px-1 text-xs text-text-3"
+                  :style="{ left: row.labelLeft }"
+                >
+                  {{ row.enter }}–{{ row.drinkBy }}
+                </span>
+              </div>
+            </template>
           </div>
-          <div class="relative border-t border-border py-[9px] max-sm:border-t-0 max-sm:pt-0">
+
+          <p v-else class="py-3 text-sm text-text-3">No drinking windows computed yet.</p>
+
+          <div class="mt-3 flex flex-wrap gap-4">
             <span
-              v-for="decade in decades"
-              :key="`grid-${row.id}-${decade.year}`"
-              class="absolute inset-y-0 w-px bg-foreground/[0.07]"
-              :style="{ left: decade.left }"
-            />
-            <span class="absolute inset-y-0 w-px bg-primary" :style="{ left: nowLeft }" />
-            <span
-              class="absolute top-3.5 h-[5px] border-y"
-              :style="{
-                left: row.left,
-                width: row.width,
-                borderColor: row.color,
-                background: `color-mix(in srgb, ${row.color} 14%, transparent)`,
-              }"
-            />
-            <span
-              class="num absolute top-2 whitespace-nowrap text-[11px] text-foreground/50"
-              :style="{ left: row.labelLeft }"
+              v-for="item in legend"
+              :key="item.label"
+              class="inline-flex items-center gap-1.5 text-[13px] text-text-2"
             >
-              {{ row.enter }}–{{ row.drinkBy }}
+              <i class="inline-block h-2 w-4 rounded-[3px]" :style="{ background: item.color }" />
+              {{ item.label }}
             </span>
           </div>
-        </template>
+        </div>
       </div>
-
-      <p v-else class="border-y border-border py-3 text-sm text-foreground/[0.55]">
-        No drinking windows computed yet.
-      </p>
-
-      <div class="mt-3 flex flex-wrap gap-4">
-        <span
-          v-for="item in legend"
-          :key="item.label"
-          class="inline-flex items-center gap-[7px] text-[11px] uppercase tracking-[0.1em] text-foreground/60"
-        >
-          <span
-            class="h-[5px] w-[18px] border-y"
-            :style="{
-              borderColor: item.color,
-              background: `color-mix(in srgb, ${item.color} 14%, transparent)`,
-            }"
-          />
-          {{ item.label }}
-        </span>
-      </div>
-
-      <p v-if="unmappedCount" class="mt-3 text-xs text-foreground/50">
-        {{ unmappedCount }} label{{ unmappedCount === 1 ? '' : 's' }} have no archetype mapped —
-        <RouterLink to="/manage/drinking-window" class="underline decoration-dotted">
-          map them
-        </RouterLink>
-      </p>
     </template>
   </section>
 </template>

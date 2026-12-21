@@ -146,7 +146,7 @@ defineExpose({ open })
 
         <FeedbackBanner :feedback="feedback" />
 
-        <DialogFooter class="flex justify-end gap-2">
+        <DialogFooter>
           <Button variant="outline" type="button" @click="dialogOpen = false">Cancel</Button>
           <Button type="submit" :disabled="isSaving || currentStock === 0">
             {{ isSaving ? 'Logging…' : 'Log bottle' }}

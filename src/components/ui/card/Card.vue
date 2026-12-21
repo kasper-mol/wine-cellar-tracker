@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
     v-bind="$attrs"
     :class="
       cn(
-        'flex flex-col gap-2 rounded-md border bg-transparent p-3 text-card-foreground shadow-none',
+        'flex flex-col gap-2 rounded-lg bg-card p-4 text-card-foreground',
         $attrs.class as string,
       )
     "

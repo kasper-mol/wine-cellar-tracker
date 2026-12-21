@@ -61,17 +61,17 @@ const indicatorLegend: Record<string, string> = {
   D: 'Developing',
 }
 
-/** One monotonic scale off the accent ramp, replacing six unrelated hues. */
+/** Good years read claret, average gold, poor stone — matching the vintage-score tokens. */
 const ratingRanges = [
-  { range: '96–100', label: 'Extraordinary', color: '#7d5411', min: 96, max: 100 },
-  { range: '90–95', label: 'Outstanding', color: '#a06f24', min: 90, max: 95.99 },
-  { range: '80–89', label: 'Above average to excellent', color: '#c28d41', min: 80, max: 89.99 },
-  { range: '70–79', label: 'Average', color: '#e1ad66', min: 70, max: 79.99 },
-  { range: '60–69', label: 'Below average', color: '#9b9797', min: 60, max: 69.99 },
-  { range: '< 59', label: 'Appalling', color: '#bab6b6', min: -Infinity, max: 59.99 },
+  { range: '96–100', label: 'Extraordinary', color: '#621a28', min: 96, max: 100 },
+  { range: '90–95', label: 'Outstanding', color: '#922c3c', min: 90, max: 95.99 },
+  { range: '80–89', label: 'Above average to excellent', color: '#b0545f', min: 80, max: 89.99 },
+  { range: '70–79', label: 'Average', color: '#96692a', min: 70, max: 79.99 },
+  { range: '60–69', label: 'Below average', color: '#b3a699', min: 60, max: 69.99 },
+  { range: '< 59', label: 'Appalling', color: '#d6ccc0', min: -Infinity, max: 59.99 },
 ]
 
-const NO_SCORE_COLOR = '#9b9797'
+const NO_SCORE_COLOR = '#8f8176'
 
 const maturityFlags = [
   { code: 'C', label: indicatorLegend.C },
@@ -175,11 +175,13 @@ function getScoreColor(score: number | null | undefined): string {
 
 <template>
   <section v-if="hasData">
-    <div class="mb-3 flex flex-wrap items-baseline justify-between gap-4">
-      <h2 class="font-heading text-[30px] font-normal">{{ titleText }}</h2>
-      <div class="flex min-w-0 max-w-full items-center gap-3">
-        <Badge v-if="usingFallback" data-testid="vintage-fallback-badge">Region data</Badge>
-        <Seg v-if="effectiveData.length > 1" v-model="selectedSourceId" name="vintage-source">
+    <div class="mb-4 flex flex-wrap items-center gap-3">
+      <h2 class="text-[28px] leading-tight">{{ titleText }}</h2>
+      <Badge v-if="usingFallback" variant="claret" data-testid="vintage-fallback-badge">
+        Region data
+      </Badge>
+      <div v-if="effectiveData.length > 1" class="ml-auto">
+        <Seg v-model="selectedSourceId" name="vintage-source">
           <SegOption v-for="option in effectiveData" :key="option.id" :value="option.id">
             {{ option.name }}
           </SegOption>
@@ -190,7 +192,7 @@ function getScoreColor(score: number | null | undefined): string {
     <Table class="min-w-[640px]">
       <TableHeader>
         <TableRow class="hover:bg-transparent">
-          <TableHead class="w-[74px] text-right">Vintage</TableHead>
+          <TableHead class="w-20 text-right">Vintage</TableHead>
           <TableHead class="w-[150px]">Rating</TableHead>
           <TableHead class="w-[110px]">Structure</TableHead>
           <TableHead class="w-[150px]">Maturity</TableHead>
@@ -199,69 +201,62 @@ function getScoreColor(score: number | null | undefined): string {
       </TableHeader>
       <TableBody>
         <TableRow v-for="rating in ratings" :key="rating.year">
-          <TableCell class="num text-right font-heading text-[18px]">{{ rating.year }}</TableCell>
+          <TableCell class="num text-right font-serif text-lg">{{ rating.year }}</TableCell>
           <TableCell>
-            <span class="inline-flex items-center gap-2">
-              <span
-                class="num font-heading text-[21px]"
-                :style="{ color: getScoreColor(rating.score) }"
-              >
+            <span class="inline-flex items-center gap-3">
+              <span class="num font-serif text-xl font-medium">
                 {{ rating.score ?? rating.rawLabel ?? '—' }}
               </span>
               <span
                 v-if="rating.score !== null"
-                class="relative inline-block h-1 w-16 bg-foreground/[0.08]"
+                class="h-1.5 w-[72px] overflow-hidden rounded-full bg-sunken"
               >
                 <span
-                  class="absolute inset-y-0 left-0"
+                  class="block h-full rounded-full"
                   :style="{
                     width: `${Math.max(0, Math.min(100, rating.score))}%`,
                     background: getScoreColor(rating.score),
                   }"
                 />
               </span>
-              <Badge v-if="rating.indicator" variant="secondary">{{ rating.indicator }}</Badge>
+              <Badge v-if="rating.indicator">{{ rating.indicator }}</Badge>
             </span>
           </TableCell>
           <TableCell>
             <span class="flex flex-wrap gap-1">
-              <Badge v-for="flag in rating.structureFlags" :key="flag" variant="secondary">
-                {{ flag }}
-              </Badge>
-              <span v-if="!rating.structureFlags.length" class="text-sm text-foreground/40">
-                —
-              </span>
+              <Badge v-for="flag in rating.structureFlags" :key="flag">{{ flag }}</Badge>
+              <span v-if="!rating.structureFlags.length" class="text-sm text-text-3">—</span>
             </span>
           </TableCell>
           <TableCell class="text-[13px]">{{ rating.maturity || '—' }}</TableCell>
-          <TableCell class="text-[13px] leading-[1.6] text-foreground/[0.76]">
+          <TableCell class="text-[13px] leading-[1.6] text-text-2">
             {{ rating.description || '—' }}
           </TableCell>
         </TableRow>
       </TableBody>
     </Table>
 
-    <div class="mt-6 grid grid-cols-2 gap-8 border-t border-border pt-4 max-md:grid-cols-1">
+    <div class="mt-4 grid grid-cols-2 gap-8 rounded-lg bg-card p-4 max-md:grid-cols-1">
       <div>
-        <h3 class="mb-3 text-[13px] uppercase tracking-[0.1em] text-accent-700">Rating ranges</h3>
+        <h3 class="mb-3 text-[13px] font-medium text-text-3">Rating ranges</h3>
         <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs max-sm:grid-cols-1">
           <div v-for="range in ratingRanges" :key="range.range" class="flex items-baseline gap-2">
             <span
-              class="relative top-[-3px] h-[3px] w-3.5 flex-none"
+              class="relative top-[-2px] h-[3px] w-3.5 flex-none rounded-full"
               :style="{ background: range.color }"
               aria-hidden="true"
             />
             <span class="num w-[52px] flex-none font-semibold">{{ range.range }}</span>
-            <span class="text-foreground/60">{{ range.label }}</span>
+            <span class="text-text-2">{{ range.label }}</span>
           </div>
         </div>
       </div>
       <div>
-        <h3 class="mb-3 text-[13px] uppercase tracking-[0.1em] text-accent-700">Maturity keys</h3>
+        <h3 class="mb-3 text-[13px] font-medium text-text-3">Maturity keys</h3>
         <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs max-sm:grid-cols-1">
           <div v-for="flag in maturityFlags" :key="flag.code" class="flex gap-2">
             <span class="num w-[22px] flex-none font-semibold">{{ flag.code }}</span>
-            <span class="text-foreground/60">{{ flag.label }}</span>
+            <span class="text-text-2">{{ flag.label }}</span>
           </div>
         </div>
       </div>

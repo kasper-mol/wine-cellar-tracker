@@ -7,7 +7,6 @@ import { useAuthStore } from '@/stores/auth'
 import { useWineCountriesStore } from '@/stores/wineCountries'
 import { useWineAppellationsStore } from '@/stores/wineAppellations'
 import { useWineGrapeVarietiesStore } from '@/stores/wineGrapeVarieties'
-import { toRoman } from '@/lib/numberToWords'
 import MenuBar from './components/MenuBar.vue'
 
 const supabaseWarning = ref<string | null>(null)
@@ -20,16 +19,14 @@ const { countries } = storeToRefs(wineCountriesStore)
 const { appellations } = storeToRefs(wineAppellationsStore)
 const { grapeVarieties } = storeToRefs(wineGrapeVarietiesStore)
 
-/** The colophon reads from whatever the page has already loaded. */
+/** The footer line reads from whatever the page has already loaded. */
 const colophon = computed(() => {
   const parts: string[] = []
-  if (countries.value.length) parts.push(countries.value.map((c) => c.name).join(' & '))
+  if (countries.value.length) parts.push(countries.value.map((c) => c.name).join(' and '))
   if (appellations.value.length) parts.push(`${appellations.value.length} appellations`)
   if (grapeVarieties.value.length) parts.push(`${grapeVarieties.value.length} grapes`)
   return parts.join(' · ')
 })
-
-const romanYear = computed(() => toRoman(new Date().getFullYear()))
 
 onMounted(() => {
   try {
@@ -44,24 +41,20 @@ onMounted(() => {
 
 <template>
   <div class="flex min-h-screen flex-col bg-background text-foreground">
-    <header class="border-b border-border">
-      <div class="mx-auto flex max-w-[1180px] items-baseline gap-8 px-4 py-3 sm:px-6 sm:py-4">
-        <RouterLink
-          class="mr-auto font-heading text-[23px] tracking-[0.02em] text-foreground"
-          to="/"
-        >
-          Cellar&nbsp;Tracker
+    <header class="border-b border-border bg-background">
+      <div class="mx-auto flex min-h-16 max-w-[1180px] flex-wrap items-center gap-6 px-6">
+        <RouterLink class="mr-auto inline-flex items-center gap-2 font-serif text-[21px] font-medium tracking-[-0.01em] text-foreground" to="/">
+          <span class="size-2.5 rounded-full bg-primary" aria-hidden="true" />
+          Cellar Tracker
         </RouterLink>
         <MenuBar />
       </div>
     </header>
 
-    <main
-      class="mx-auto w-full min-w-0 max-w-[1180px] flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pb-[120px] sm:pt-8"
-    >
+    <main class="mx-auto flex w-full min-w-0 max-w-[1180px] flex-1 flex-col gap-12 px-6 pb-24 pt-12">
       <div
         v-if="supabaseWarning"
-        class="mb-6 border-l-2 border-destructive py-2 pl-3 text-[13px] text-destructive"
+        class="rounded-md bg-destructive/[0.08] px-4 py-3 text-[13px] text-destructive"
       >
         {{ supabaseWarning }}
       </div>
@@ -69,13 +62,12 @@ onMounted(() => {
       <RouterView v-if="!supabaseWarning" />
     </main>
 
-    <footer class="border-t-[3px] border-double border-border">
+    <footer class="border-t border-border">
       <div
-        class="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-4 text-[11px] uppercase tracking-[0.1em] text-foreground/45 sm:px-6"
+        class="mx-auto flex min-h-14 max-w-[1180px] flex-wrap items-center justify-between gap-2 px-6 text-[13px] text-text-3"
       >
         <span>Cellar Tracker</span>
-        <span class="order-last w-full sm:order-none sm:w-auto sm:text-center">{{ colophon }}</span>
-        <span class="num">{{ romanYear }}</span>
+        <span>{{ colophon }}</span>
       </div>
     </footer>
   </div>

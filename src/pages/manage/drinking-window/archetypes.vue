@@ -3,7 +3,6 @@ import { onMounted, ref, reactive } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Trash2 } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -143,7 +142,7 @@ const CURVE_LABELS: Record<CurveShape, string> = {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Archetypes</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Archetypes</h1>
       <p class="mt-1 text-muted-foreground">
         An archetype defines the underlying aging curve for a wine type. The three time values are
         <strong>years after vintage</strong> calibrated to a
@@ -172,16 +171,16 @@ const CURVE_LABELS: Record<CurveShape, string> = {
     </div>
 
     <!-- Curve shape guide -->
-    <Card>
-      <CardHeader>
-        <CardTitle>Curve shapes</CardTitle>
-        <CardDescription>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Curve shapes</h2>
+        <p class="text-sm text-text-2">
           The curve affects how quality is distributed across the window — it does not change the
           entry/peak/end dates themselves, only the visual representation and future priority
           sorting.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </p>
+      </div>
+      <div>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div v-for="curve in CURVES" :key="curve" class="space-y-2">
             <p class="text-sm font-medium">{{ curve }}</p>
@@ -196,20 +195,18 @@ const CURVE_LABELS: Record<CurveShape, string> = {
             <p class="text-xs text-muted-foreground">{{ CURVE_LABELS[curve] }}</p>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <FeedbackBanner :feedback="feedback" />
 
     <!-- Archetypes table -->
-    <Card>
-      <CardHeader>
-        <CardTitle>All archetypes</CardTitle>
-        <CardDescription
-          >Edit inline and save per row. Delete removes all associated mappings.</CardDescription
-        >
-      </CardHeader>
-      <CardContent>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">All archetypes</h2>
+        <p class="text-sm text-text-2">Edit inline and save per row. Delete removes all associated mappings.</p>
+      </div>
+      <div>
         <Table>
           <TableHeader>
             <TableRow>
@@ -273,19 +270,19 @@ const CURVE_LABELS: Record<CurveShape, string> = {
             </TableRow>
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <!-- Add new archetype -->
-    <Card>
-      <CardHeader>
-        <CardTitle>Add archetype</CardTitle>
-        <CardDescription>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Add archetype</h2>
+        <p class="text-sm text-text-2">
           The key is a stable internal identifier (camelCase slug, e.g. "myCustomRed"). It cannot be
           changed after creation.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </p>
+      </div>
+      <div>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div class="space-y-2">
             <Label
@@ -334,8 +331,8 @@ const CURVE_LABELS: Record<CurveShape, string> = {
             {{ adding ? 'Adding…' : 'Add archetype' }}
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
   <ConfirmDialog ref="confirmRef" />
 </template>

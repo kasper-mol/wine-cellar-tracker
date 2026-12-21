@@ -2,7 +2,6 @@
 import { onMounted, reactive } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -55,7 +54,7 @@ async function save() {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Calibration</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Calibration</h1>
       <p class="mt-1 text-muted-foreground">
         Fine-tune the formula that converts vintage scores and archetype time values into dated
         phase boundaries. Changes apply immediately to all computed windows — no migration needed.
@@ -66,10 +65,10 @@ async function save() {
 
     <template v-if="form.id">
       <!-- Vintage score response -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Vintage score response</CardTitle>
-          <CardDescription class="space-y-2">
+      <section class="rounded-lg bg-card p-5">
+        <div class="mb-4 flex flex-col gap-1">
+          <h2 class="text-[17px] font-semibold text-foreground">Vintage score response</h2>
+          <p class="text-sm text-text-2 space-y-2">
             <span class="block">
               Archetype times (tStart/tPeak/tEnd) are defined at a <strong>neutral 90-pt vintage</strong>.
               For any actual vintage score the engine computes a quality delta:
@@ -88,9 +87,9 @@ async function save() {
               each boundary (entry, peak, drink-by) responds — a higher k_end lets great
               vintages age much longer while leaving the entry date roughly unchanged.
             </span>
-          </CardDescription>
-        </CardHeader>
-        <CardContent class="space-y-6">
+          </p>
+        </div>
+        <div class="space-y-6">
           <div class="grid gap-6 md:grid-cols-3">
             <div class="space-y-3">
               <Label>k_start (enter coefficient): {{ form.k_start?.toFixed(2) }}</Label>
@@ -150,20 +149,20 @@ async function save() {
               <p class="text-xs text-muted-foreground">Default applied when wine has no per-bottle stance.</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       <!-- Premox -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Premox cap (white wines)</CardTitle>
-          <CardDescription>
+      <section class="rounded-lg bg-card p-5">
+        <div class="mb-4 flex flex-col gap-1">
+          <h2 class="text-[17px] font-semibold text-foreground">Premox cap (white wines)</h2>
+          <p class="text-sm text-text-2">
             White Burgundy and other oxidation-prone whites are capped at a maximum age regardless
             of score. Wines made before the cutoff vintage and older than the age threshold trigger
             the cap.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <div class="grid gap-4 md:grid-cols-3">
             <div class="space-y-2">
               <Label>Cap (max years from vintage)</Label>
@@ -181,19 +180,19 @@ async function save() {
               <p class="text-xs text-muted-foreground">Cap only triggered once wine exceeds this age.</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       <!-- Hot vintages factors -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Hot vintage factors</CardTitle>
-          <CardDescription>
+      <section class="rounded-lg bg-card p-5">
+        <div class="mb-4 flex flex-col gap-1">
+          <h2 class="text-[17px] font-semibold text-foreground">Hot vintage factors</h2>
+          <p class="text-sm text-text-2">
             Multipliers applied when a wine's vintage is listed in Hot vintages. Values less than 1
             shorten the window; 1.0 means no change.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <div class="grid gap-4 md:grid-cols-2">
             <div class="space-y-2">
               <Label>Drink-by factor: {{ form.hot_drinkby_factor }}</Label>
@@ -218,19 +217,19 @@ async function save() {
               <p class="text-xs text-muted-foreground">Compresses the peak window. Default 0.9 = −10%.</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       <!-- Producer extension -->
-      <Card>
-        <CardHeader>
-          <CardTitle>Producer extension factors</CardTitle>
-          <CardDescription>
+      <section class="rounded-lg bg-card p-5">
+        <div class="mb-4 flex flex-col gap-1">
+          <h2 class="text-[17px] font-semibold text-foreground">Producer extension factors</h2>
+          <p class="text-sm text-text-2">
             These values extend the drink-by date for wines from top producers. The extension is
             applied as a fraction of the full window span: <code>extension = span × factor</code>.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <div class="grid gap-4 md:grid-cols-3">
             <div class="space-y-2">
               <Label>Tier 5 factor</Label>
@@ -248,8 +247,8 @@ async function save() {
               <p class="text-xs text-muted-foreground">Default 0.05 (+5%).</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       <div class="flex justify-end">
         <Button @click="save">Save all settings</Button>

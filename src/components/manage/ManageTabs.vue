@@ -22,17 +22,13 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <nav class="mb-4 flex flex-wrap gap-4 border-b border-border">
+  <nav class="mb-6 flex flex-wrap gap-1 rounded-md bg-sunken p-1">
     <RouterLink
       v-for="tab in tabs"
       :key="tab.to"
       :to="tab.to"
-      class="border-b-2 pb-2 text-[13px] tracking-[0.04em] transition-colors"
-      :class="
-        isActive(tab.to)
-          ? 'border-primary text-primary'
-          : 'border-transparent text-foreground/[0.62]'
-      "
+      class="rounded-[6px] px-3 py-1.5 text-[13px] font-medium transition-colors"
+      :class="isActive(tab.to) ? 'bg-card text-foreground shadow-sm' : 'text-text-2 hover:text-foreground'"
     >
       {{ tab.label }}
     </RouterLink>

@@ -3,7 +3,6 @@ import { onMounted, reactive, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Trash2 } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -99,7 +98,7 @@ const filteredProducers = computed(() => {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Producer tiers</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Producer tiers</h1>
       <p class="mt-1 text-muted-foreground">
         Top producers consistently age longer than the regional average. The engine extends the
         <strong>back-end</strong> of the computed window (drink-by date) by a percentage based on
@@ -120,11 +119,11 @@ const filteredProducers = computed(() => {
     <FeedbackBanner :feedback="feedback" />
 
     <!-- Add form -->
-    <Card>
-      <CardHeader>
-        <CardTitle>Add producer</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Add producer</h2>
+      </div>
+      <div>
         <div class="flex flex-wrap items-end gap-3">
           <div class="space-y-2">
             <Label>Producer name</Label>
@@ -148,20 +147,18 @@ const filteredProducers = computed(() => {
           </div>
           <Button @click="addProducer">Add</Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <!-- List -->
-    <Card>
-      <CardHeader>
-        <CardTitle
-          >All producers
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">All producers
           <span class="text-base font-normal text-muted-foreground"
             >({{ producerTiers.length }})</span
-          ></CardTitle
-        >
-      </CardHeader>
-      <CardContent class="space-y-3">
+          ></h2>
+      </div>
+      <div class="space-y-3">
         <Input v-model="searchQuery" placeholder="Filter by name…" class="max-w-sm" />
         <Table>
           <TableHeader>
@@ -205,8 +202,8 @@ const filteredProducers = computed(() => {
             </TableRow>
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
   <ConfirmDialog ref="confirmRef" />
 </template>

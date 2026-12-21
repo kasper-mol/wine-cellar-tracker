@@ -7,7 +7,14 @@ defineOptions({
 
 withDefaults(
   defineProps<{
-    variant?: 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive'
+    variant?:
+      | 'default'
+      | 'secondary'
+      | 'outline'
+      | 'ghost'
+      | 'destructive'
+      | 'destructive-solid'
+      | 'link'
     size?: 'default' | 'sm' | 'lg' | 'icon'
   }>(),
   {
@@ -22,21 +29,23 @@ withDefaults(
     v-bind="$attrs"
     :class="
       cn(
-        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent font-heading text-sm font-semibold leading-tight transition-colors disabled:pointer-events-none disabled:opacity-45 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-sans text-sm font-semibold tracking-[0.005em] transition-colors disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45',
         {
-          // No solid accent fills anywhere in this system — the primary is an outline.
-          default: 'border-primary text-primary hover:bg-primary/[0.12] active:bg-primary/[0.22]',
-          secondary: 'border-border hover:bg-foreground/[0.07] active:bg-foreground/[0.14]',
-          outline: 'border-border hover:bg-foreground/[0.07] active:bg-foreground/[0.14]',
-          ghost: 'text-primary hover:bg-primary/10 active:bg-primary/[0.18]',
-          destructive: 'text-destructive hover:bg-destructive/10 active:bg-destructive/[0.18]',
+          default: 'bg-primary text-primary-foreground hover:bg-claret-700',
+          secondary: 'border border-border bg-card text-foreground hover:border-border-strong',
+          outline: 'border border-border bg-card text-foreground hover:border-border-strong',
+          ghost: 'text-text-2 hover:bg-stone-100 hover:text-foreground',
+          destructive: 'text-destructive hover:bg-destructive/[0.08]',
+          'destructive-solid': 'bg-destructive text-primary-foreground hover:bg-destructive/90',
+          link: 'text-primary underline-offset-[3px] hover:underline',
         }[variant],
         {
-          default: 'min-h-9 px-4 py-2',
-          sm: 'min-h-8 px-3 py-1.5 text-[13px]',
-          lg: 'min-h-11 px-6 py-2',
-          icon: 'h-9 w-9 p-0',
+          default: 'h-[38px] px-4',
+          sm: 'h-8 px-3 text-[13px]',
+          lg: 'h-11 px-6',
+          icon: 'h-[34px] w-[34px] p-0 text-stone-500 hover:bg-stone-100 hover:text-foreground',
         }[size],
+        (variant === 'ghost' || variant === 'destructive') && size === 'default' ? 'px-3' : '',
         $attrs.class as string,
       )
     "

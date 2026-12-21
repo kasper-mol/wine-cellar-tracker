@@ -3,20 +3,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useLocalStorage, useMediaQuery } from '@vueuse/core'
-import {
-  ArrowDown,
-  ArrowUp,
-  Camera,
-  ChevronsUpDown,
-  Pencil,
-  Plus,
-  Trash2,
-  Wine,
-} from 'lucide-vue-next'
+import { ArrowDown, ArrowUp, Camera, ChevronsUpDown, Pencil, Search, Trash2, Wine } from 'lucide-vue-next'
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -37,7 +27,6 @@ import PhaseMark from '@/components/wines/PhaseMark.vue'
 import ReadyThisSeason from '@/components/wines/ReadyThisSeason.vue'
 import { formatPrice, formatWindow, lineValue } from '@/lib/cellar'
 import type { CellarEntry } from '@/lib/cellar'
-import { numberToWords, numberToWordsCapitalized } from '@/lib/numberToWords'
 import { CONFIDENCE_TITLE, READY_PHASES } from '@/lib/phase'
 import { useAuthStore } from '@/stores/auth'
 import { useDrinkingWindowStore } from '@/stores/drinkingWindow'
@@ -64,6 +53,7 @@ const { feedback, setSuccess, setError } = useFeedback()
 
 const drinkRef = ref<InstanceType<typeof DrinkBottleDialog> | null>(null)
 const confirmRef = ref<InstanceType<typeof ConfirmDialog> | null>(null)
+const chartSection = ref<HTMLElement | null>(null)
 
 /** The engine config has to be in hand before any window can be computed. */
 const configReady = ref(false)
@@ -108,10 +98,7 @@ const readyBottles = computed(() =>
 const readySummary = computed(() => {
   if (!readyEntries.value.length) return null
   const labels = readyEntries.value.length
-  return (
-    `${numberToWordsCapitalized(labels)} label${labels === 1 ? '' : 's'} at or past peak — ` +
-    `${numberToWords(readyBottles.value)} bottle${readyBottles.value === 1 ? '' : 's'}`
-  )
+  return `${labels} label${labels === 1 ? '' : 's'} · ${readyBottles.value} bottle${readyBottles.value === 1 ? '' : 's'}`
 })
 
 const earliestOpening = computed(() => {
@@ -153,13 +140,6 @@ function countryCode(wine: UserWine) {
 
 const totalBottles = computed(() => mainStore.totalBottleCount)
 const uniqueLabels = computed(() => new Set(userWines.value.map((wine) => wine.name)).size)
-
-const tableCaption = computed(
-  () =>
-    `${numberToWordsCapitalized(uniqueLabels.value)} label${uniqueLabels.value === 1 ? '' : 's'} · ` +
-    `${numberToWords(totalBottles.value)} bottle${totalBottles.value === 1 ? '' : 's'}. ` +
-    'Click a column head to sort.',
-)
 
 /* --- Search + sort (client-side over the already-loaded cellar) --- */
 type SortKey = 'name' | 'location' | 'vintage' | 'value'
@@ -243,17 +223,22 @@ function openDrink(wine: UserWine) {
   drinkRef.value?.open(wine)
 }
 
+function scrollToChart() {
+  chartSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 async function handleDelete(wine: UserWine) {
   const label = `${wine.name}${wine.vintage ? ` ${wine.vintage}` : ''}`
   const confirmed = await confirmRef.value?.confirm({
-    title: 'Remove from the cellar',
-    body: `“${label}” and its holding will be removed. This cannot be undone.`,
+    title: `Delete ${label}?`,
+    body: 'Its holding will be removed from your cellar. This cannot be undone.',
+    confirmLabel: 'Delete',
   })
   if (!confirmed) return
 
   try {
     await mainStore.removeWine(wine.id)
-    setSuccess(`Removed “${wine.name}”.`)
+    setSuccess(`Removed "${wine.name}".`)
   } catch (error) {
     setError(error, 'Failed to remove wine.')
   }
@@ -261,11 +246,10 @@ async function handleDelete(wine: UserWine) {
 </script>
 
 <template>
-  <div>
-    <FeedbackBanner :feedback="feedback" class="mb-6" />
+  <div class="flex flex-col gap-12">
+    <FeedbackBanner :feedback="feedback" />
 
-    <CellarLedger :wines="userWines" :ready-bottles="readyBottles" />
-    <div class="rule-dbl mb-8" />
+    <CellarLedger :wines="userWines" :entries="entries" :ready-bottles="readyBottles" @add="openCreate" />
 
     <PairingTeaser />
 
@@ -274,240 +258,209 @@ async function handleDelete(wine: UserWine) {
       :summary="readySummary"
       :earliest-opening="earliestOpening"
       @drink="openDrink($event.wine)"
+      @show-all="scrollToChart"
     />
 
-    <DrinkingWindowChart
-      v-model:open="windowChartOpen"
-      :rows="timelineRows"
-      :unmapped-count="unmappedCount"
-    />
+    <section ref="chartSection">
+      <DrinkingWindowChart
+        v-model:open="windowChartOpen"
+        :rows="timelineRows"
+        :unmapped-count="unmappedCount"
+      />
+    </section>
 
-    <section>
-      <div class="mb-4 flex flex-wrap items-baseline gap-3">
-        <span class="num font-heading text-[13px] tracking-[0.16em] text-primary">III.</span>
-        <h2 class="font-heading text-[34px] font-normal">The inventory</h2>
-        <div class="ml-auto flex flex-wrap items-center gap-3 max-sm:ml-0 max-sm:w-full">
-          <Input
-            v-model="searchQuery"
-            type="search"
-            placeholder="Search label, producer, appellation…"
-            class="w-[290px] max-sm:w-full"
-            aria-label="Search wines"
-          />
+    <section aria-labelledby="inv-h">
+      <div class="mb-4 flex flex-wrap items-center gap-3">
+        <h2 id="inv-h" class="text-[28px] leading-tight">Your wines</h2>
+        <span class="num text-[13px] font-medium text-text-3">{{ uniqueLabels }} labels</span>
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <label class="relative inline-flex w-[280px] max-w-full items-center">
+            <Search class="pointer-events-none absolute left-3 size-4 text-stone-500" :stroke-width="1.75" />
+            <Input
+              v-model="searchQuery"
+              type="search"
+              placeholder="Search your wines"
+              aria-label="Search your wines"
+              class="pl-[38px]"
+            />
+          </label>
           <Seg v-model="inventoryView" name="inventory-view" class="max-sm:hidden">
             <SegOption value="table">Table</SegOption>
-            <SegOption value="plates">Plates</SegOption>
+            <SegOption value="plates">Photos</SegOption>
           </Seg>
-          <Button
-            v-if="authStore.canScanLabels"
-            variant="secondary"
-            class="max-sm:ml-auto"
-            @click="openScan"
-          >
-            <Camera class="h-3.5 w-3.5" :stroke-width="1.5" />
+          <Button v-if="authStore.canScanLabels" variant="secondary" @click="openScan">
+            <Camera class="size-4" :stroke-width="1.75" />
             Scan wine
-          </Button>
-          <Button :class="{ 'max-sm:ml-auto': !authStore.canScanLabels }" @click="openCreate">
-            <Plus class="h-3.5 w-3.5" :stroke-width="1.5" />
-            Add wine
           </Button>
         </div>
       </div>
 
-      <div v-if="isLoading" class="border-t border-border">
-        <div v-for="row in 6" :key="`skeleton-${row}`" class="border-b border-border py-2">
-          <span class="block h-4 w-full bg-foreground/[0.06]" />
-        </div>
+      <div v-if="isLoading" class="flex flex-col gap-3 rounded-lg bg-card p-4">
+        <span v-for="row in 6" :key="`skeleton-${row}`" class="skel h-3 rounded-md bg-sunken" />
       </div>
 
       <template v-else-if="effectiveView === 'table'">
-        <Table>
-          <TableCaption>{{ tableCaption }}</TableCaption>
-          <TableHeader>
-            <TableRow class="hover:bg-transparent">
-              <TableHead class="w-[34px] text-right">№</TableHead>
-              <TableHead>
-                <button
-                  type="button"
-                  class="inline-flex items-center gap-1 hover:text-foreground"
-                  @click="toggleSort('name')"
-                >
-                  Label
-                  <component
-                    :is="sortIcon('name')"
-                    class="h-3 w-3"
-                    :stroke-width="1.5"
-                    :class="sortKey === 'name' ? 'text-foreground' : 'text-foreground/40'"
-                  />
-                </button>
-              </TableHead>
-              <TableHead>
-                <button
-                  type="button"
-                  class="inline-flex items-center gap-1 hover:text-foreground"
-                  title="Sort by region, then appellation"
-                  @click="toggleSort('location')"
-                >
-                  Origin
-                  <component
-                    :is="sortIcon('location')"
-                    class="h-3 w-3"
-                    :stroke-width="1.5"
-                    :class="sortKey === 'location' ? 'text-foreground' : 'text-foreground/40'"
-                  />
-                </button>
-              </TableHead>
-              <TableHead class="w-[70px] text-right">
-                <button
-                  type="button"
-                  class="ml-auto flex items-center gap-1 hover:text-foreground"
-                  @click="toggleSort('vintage')"
-                >
-                  Vintage
-                  <component
-                    :is="sortIcon('vintage')"
-                    class="h-3 w-3"
-                    :stroke-width="1.5"
-                    :class="sortKey === 'vintage' ? 'text-foreground' : 'text-foreground/40'"
-                  />
-                </button>
-              </TableHead>
-              <TableHead class="w-[210px]">Window</TableHead>
-              <TableHead class="w-[64px] text-right">Btl</TableHead>
-              <TableHead class="w-[88px] text-right">
-                <button
-                  type="button"
-                  class="ml-auto flex items-center gap-1 hover:text-foreground"
-                  @click="toggleSort('value')"
-                >
-                  Value
-                  <component
-                    :is="sortIcon('value')"
-                    class="h-3 w-3"
-                    :stroke-width="1.5"
-                    :class="sortKey === 'value' ? 'text-foreground' : 'text-foreground/40'"
-                  />
-                </button>
-              </TableHead>
-              <TableHead class="w-[96px]" />
-            </TableRow>
-          </TableHeader>
-          <TableBody v-if="visibleEntries.length">
-            <TableRow
-              v-for="(entry, index) in visibleEntries"
-              :key="entry.wine.id"
-              :class="entry.wine.quantity === 0 && 'opacity-45'"
-            >
-              <TableCell class="num text-right text-xs text-foreground/40">
-                {{ index + 1 }}
-              </TableCell>
-              <TableCell>
-                <span class="flex flex-col">
-                  <span class="font-semibold">{{ entry.wine.name }}</span>
-                  <span v-if="entry.wine.producer" class="text-xs italic text-foreground/[0.58]">
+        <div class="rounded-lg bg-card px-2 py-1 overflow-x-auto">
+          <Table class="min-w-[860px]">
+            <TableHeader>
+              <TableRow class="hover:bg-transparent">
+                <TableHead>
+                  <button type="button" class="sort inline-flex items-center gap-1" @click="toggleSort('name')">
+                    Label
+                    <component
+                      :is="sortIcon('name')"
+                      class="size-3"
+                      :stroke-width="1.75"
+                      :class="sortKey === 'name' ? 'text-primary' : 'text-stone-400'"
+                    />
+                  </button>
+                </TableHead>
+                <TableHead>
+                  <button
+                    type="button"
+                    class="sort inline-flex items-center gap-1"
+                    title="Sort by region, then appellation"
+                    @click="toggleSort('location')"
+                  >
+                    Origin
+                    <component
+                      :is="sortIcon('location')"
+                      class="size-3"
+                      :stroke-width="1.75"
+                      :class="sortKey === 'location' ? 'text-primary' : 'text-stone-400'"
+                    />
+                  </button>
+                </TableHead>
+                <TableHead class="text-right">
+                  <button type="button" class="sort ml-auto flex items-center gap-1" @click="toggleSort('vintage')">
+                    Vintage
+                    <component
+                      :is="sortIcon('vintage')"
+                      class="size-3"
+                      :stroke-width="1.75"
+                      :class="sortKey === 'vintage' ? 'text-primary' : 'text-stone-400'"
+                    />
+                  </button>
+                </TableHead>
+                <TableHead>Window</TableHead>
+                <TableHead class="text-right">Btl</TableHead>
+                <TableHead class="text-right">
+                  <button type="button" class="sort ml-auto flex items-center gap-1" @click="toggleSort('value')">
+                    Value
+                    <component
+                      :is="sortIcon('value')"
+                      class="size-3"
+                      :stroke-width="1.75"
+                      :class="sortKey === 'value' ? 'text-primary' : 'text-stone-400'"
+                    />
+                  </button>
+                </TableHead>
+                <TableHead>
+                  <span class="sr-only">Actions</span>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody v-if="visibleEntries.length">
+              <TableRow
+                v-for="entry in visibleEntries"
+                :key="entry.wine.id"
+                :class="entry.wine.quantity === 0 && 'text-text-3'"
+              >
+                <TableCell>
+                  <div :class="entry.wine.quantity === 0 ? 'font-medium' : 'font-semibold'">
+                    {{ entry.wine.name }}
+                  </div>
+                  <div v-if="entry.wine.producer" class="text-[13px] text-text-2">
                     {{ entry.wine.producer }}
-                  </span>
-                </span>
-              </TableCell>
-              <TableCell>
-                <span class="flex flex-col">
+                  </div>
+                </TableCell>
+                <TableCell>
                   <RouterLink
                     v-if="entry.wine.appellationId && isAppellationShown(entry.wine.appellationId)"
                     :to="{ name: 'appellation-detail', params: { id: entry.wine.appellationId } }"
-                    class="text-[13px] text-accent-700 hover:underline"
                   >
                     {{ entry.wine.appellationName }}
                   </RouterLink>
-                  <span v-else-if="entry.wine.appellationId" class="text-[13px]">
-                    {{ entry.wine.appellationName }}
-                  </span>
-                  <span v-else class="text-[13px] text-foreground/40">—</span>
-                  <span class="text-xs text-foreground/[0.52]">
+                  <span v-else-if="entry.wine.appellationId">{{ entry.wine.appellationName }}</span>
+                  <span v-else class="text-text-3">—</span>
+                  <div class="text-[13px] text-text-2">
                     <RouterLink
                       v-if="entry.wine.regionId && isRegionShown(entry.wine.regionId)"
                       :to="{ name: 'region-detail', params: { id: entry.wine.regionId } }"
-                      class="hover:underline"
                     >
                       {{ entry.wine.regionName }}
                     </RouterLink>
                     <template v-else>{{ entry.wine.regionName || '—' }}</template>
-                    <template v-if="countryCode(entry.wine)"
-                      >, {{ countryCode(entry.wine) }}</template
-                    >
-                  </span>
-                </span>
-              </TableCell>
-              <TableCell class="num text-right">{{ entry.wine.vintage || 'NV' }}</TableCell>
-              <TableCell>
-                <span
-                  v-if="entry.window"
-                  class="flex flex-col gap-[3px]"
-                  :class="entry.window.confidence === 'Low' && 'opacity-60'"
-                >
-                  <PhaseMark :phase="entry.window.phaseNow" />
-                  <span class="num text-xs text-foreground/[0.52]">
-                    {{ formatWindow(entry.window) }}
+                    <template v-if="countryCode(entry.wine)">, {{ countryCode(entry.wine) }}</template>
+                  </div>
+                </TableCell>
+                <TableCell class="num text-right">{{ entry.wine.vintage || 'NV' }}</TableCell>
+                <TableCell class="whitespace-nowrap">
+                  <span v-if="entry.window" class="inline-flex items-center gap-2">
+                    <PhaseMark :phase="entry.window.phaseNow" :confidence="entry.window.confidence" />
                     <span
-                      class="cursor-help opacity-65"
+                      class="num text-[13px] text-text-3"
                       :title="CONFIDENCE_TITLE[entry.window.confidence]"
                     >
-                      ±{{ entry.window.uncertaintyYears }}y · {{ entry.window.confidence }}
+                      {{ formatWindow(entry.window) }}
                     </span>
                   </span>
-                </span>
-                <RouterLink
-                  v-else
-                  to="/manage/drinking-window"
-                  class="text-xs text-foreground/50 underline decoration-dotted"
-                  title="No archetype mapped for this wine's appellation/region"
-                >
-                  Needs mapping
-                </RouterLink>
-              </TableCell>
-              <TableCell class="num text-right">{{ entry.wine.quantity }}</TableCell>
-              <TableCell class="num text-right">
-                {{ formatPrice(lineValue(entry.wine)) }}
-              </TableCell>
-              <TableCell>
-                <span class="flex justify-end gap-0.5">
+                  <RouterLink v-else to="/manage/drinking-window" class="needs-mapping">
+                    Needs mapping
+                  </RouterLink>
+                </TableCell>
+                <TableCell class="num text-right">{{ entry.wine.quantity }}</TableCell>
+                <TableCell class="num text-right">{{ formatPrice(lineValue(entry.wine)) }}</TableCell>
+                <TableCell class="whitespace-nowrap text-right">
                   <Button
                     variant="ghost"
                     size="icon"
                     title="Open a bottle"
                     :disabled="entry.wine.quantity === 0"
+                    :aria-label="`Open a bottle of ${entry.wine.name}`"
                     @click="openDrink(entry.wine)"
                   >
-                    <Wine class="h-[15px] w-[15px]" :stroke-width="1.5" />
-                    <span class="sr-only">Open a bottle of {{ entry.wine.name }}</span>
+                    <Wine class="size-[15px]" :stroke-width="1.75" />
                   </Button>
-                  <Button variant="ghost" size="icon" title="Edit" @click="openEdit(entry.wine)">
-                    <Pencil class="h-[15px] w-[15px]" :stroke-width="1.5" />
-                    <span class="sr-only">Edit {{ entry.wine.name }}</span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    title="Edit"
+                    :aria-label="`Edit ${entry.wine.name}`"
+                    @click="openEdit(entry.wine)"
+                  >
+                    <Pencil class="size-[15px]" :stroke-width="1.75" />
                   </Button>
                   <Button
                     variant="destructive"
                     size="icon"
                     title="Remove"
+                    :aria-label="`Remove ${entry.wine.name}`"
                     @click="handleDelete(entry.wine)"
                   >
-                    <Trash2 class="h-[15px] w-[15px]" :stroke-width="1.5" />
-                    <span class="sr-only">Remove {{ entry.wine.name }}</span>
+                    <Trash2 class="size-[15px]" :stroke-width="1.75" />
                   </Button>
-                </span>
-              </TableCell>
-            </TableRow>
-          </TableBody>
-          <TableBody v-else>
-            <TableRow class="hover:bg-transparent">
-              <TableCell colspan="8" class="py-3 text-sm text-foreground/[0.55]">
-                <template v-if="userWines.length"> No wines match “{{ searchQuery }}”. </template>
-                <template v-else>
-                  The cellar is empty — add a bottle to begin the ledger.
-                </template>
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+            <TableBody v-else>
+              <TableRow class="hover:bg-transparent">
+                <TableCell colspan="7" class="table-note">
+                  <template v-if="userWines.length">No wines match "{{ searchQuery }}".</template>
+                  <template v-else>The cellar is empty — add a bottle to begin.</template>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+          <div
+            v-if="visibleEntries.length"
+            class="flex items-center justify-between gap-3 px-3 py-3"
+          >
+            <span class="num text-[13px] text-text-3">
+              Showing {{ visibleEntries.length }} of {{ uniqueLabels }} labels · {{ totalBottles }} bottles
+            </span>
+          </div>
+        </div>
       </template>
 
       <template v-else>
@@ -518,10 +471,13 @@ async function handleDelete(wine: UserWine) {
           @edit="openEdit"
           @delete="handleDelete"
         />
-        <p v-else class="border-y border-border py-3 text-sm text-foreground/[0.55]">
-          <template v-if="userWines.length">No wines match “{{ searchQuery }}”.</template>
-          <template v-else>The cellar is empty — add a bottle to begin the ledger.</template>
-        </p>
+        <div v-else class="empty">
+          <p class="t">
+            <template v-if="userWines.length">No wines match "{{ searchQuery }}".</template>
+            <template v-else>The cellar is empty.</template>
+          </p>
+          <p class="d">Add a bottle to begin tracking your cellar.</p>
+        </div>
       </template>
     </section>
 

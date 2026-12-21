@@ -3,7 +3,6 @@ import { ref, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -112,15 +111,15 @@ function clearTarget(type: 'region' | 'appellation') {
 </script>
 
 <template>
-  <Card>
-    <CardHeader>
-      <CardTitle>Batch add vintage ratings</CardTitle>
-      <CardDescription>
+  <section class="rounded-lg bg-card p-5">
+    <div class="mb-4 flex flex-col gap-1">
+      <h2 class="text-[17px] font-semibold text-foreground">Batch add vintage ratings</h2>
+      <p class="text-sm text-text-2">
         Create multiple vintage ratings at once (existing entries are skipped)
-      </CardDescription>
-    </CardHeader>
+      </p>
+    </div>
 
-    <CardContent class="space-y-6">
+    <div class="space-y-6">
       <!-- Source & Target -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
@@ -239,6 +238,6 @@ function clearTarget(type: 'region' | 'appellation') {
       <div v-else class="text-sm text-muted-foreground">
         Add a year range to start entering ratings.
       </div>
-    </CardContent>
-  </Card>
+    </div>
+  </section>
 </template>

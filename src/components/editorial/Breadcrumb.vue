@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
+import { ChevronRight } from 'lucide-vue-next'
 
 defineOptions({
   name: 'EditorialBreadcrumb',
@@ -14,13 +15,13 @@ defineProps<{ items: Crumb[] }>()
 </script>
 
 <template>
-  <p class="mb-4 text-xs text-foreground/[0.55]">
+  <div class="mb-4 flex items-center gap-2 text-[13px] text-text-3">
     <template v-for="(item, index) in items" :key="index">
-      <span v-if="index > 0">&nbsp;/&nbsp;</span>
-      <RouterLink v-if="item.to" :to="item.to" class="text-accent-700 hover:underline">
+      <ChevronRight v-if="index > 0" class="size-3.5 shrink-0 text-stone-400" :stroke-width="1.75" />
+      <RouterLink v-if="item.to" :to="item.to" class="text-text-2 hover:underline">
         {{ item.label }}
       </RouterLink>
       <span v-else>{{ item.label }}</span>
     </template>
-  </p>
+  </div>
 </template>

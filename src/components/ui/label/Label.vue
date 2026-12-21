@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
     v-bind="$attrs"
     :class="
       cn(
-        'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+        'text-[13px] font-medium text-text-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         $attrs.class as string,
       )
     "

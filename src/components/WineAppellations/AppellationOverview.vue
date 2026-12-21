@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import FigureRail from '@/components/editorial/FigureRail.vue'
-import PlateFigure from '@/components/editorial/PlateFigure.vue'
+import LabelPhoto from '@/components/LabelPhoto.vue'
 import type { GrapeAppellationRecord } from '@/types/grapeAppellations'
 
 const props = defineProps<{
@@ -39,23 +39,23 @@ const twoColumn = computed(() => (props.description?.length ?? 0) > 240)
 <template>
   <section class="grid grid-cols-[1fr_400px] items-start gap-8 max-lg:flex max-lg:flex-col">
     <div>
-      <p class="mb-2 text-[11px] uppercase tracking-[0.18em] text-accent-700">
+      <p class="mb-2 text-[13px] font-medium text-text-3">
         Appellation profile &nbsp;·&nbsp; {{ regionName }}, {{ countryName }}
       </p>
       <h1
-        class="font-heading text-[clamp(44px,12vw,76px)] font-normal leading-[0.95]"
+        class="font-serif font-medium text-[clamp(40px,8vw,56px)] leading-[1.04] tracking-[-0.02em]"
         :class="pronunciation || hasMeta ? 'mb-2' : 'mb-4'"
       >
         {{ name }}
       </h1>
 
-      <p v-if="pronunciation" class="mb-2 text-sm italic text-foreground/[0.58]">
+      <p v-if="pronunciation" class="mb-2 text-sm italic text-text-2">
         {{ pronunciation }}
       </p>
 
       <div
         v-if="hasMeta"
-        class="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y border-border py-2 text-[11px] uppercase tracking-[0.12em] text-foreground/[0.52]"
+        class="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] font-medium text-text-3"
       >
         <span v-if="classification">{{ classification }}</span>
         <span v-if="establishedYear !== null" class="num">Established {{ establishedYear }}</span>
@@ -63,7 +63,7 @@ const twoColumn = computed(() => (props.description?.length ?? 0) > 240)
 
       <p
         v-if="description"
-        class="mb-4 hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-foreground/80"
+        class="mb-4 hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-text-2"
         :class="twoColumn ? 'columns-2 gap-6 max-md:columns-1' : 'max-w-[60ch]'"
       >
         {{ description }}
@@ -71,13 +71,13 @@ const twoColumn = computed(() => (props.description?.length ?? 0) > 240)
       <FigureRail :figures="figures" orientation="horizontal" />
     </div>
 
-    <PlateFigure
+    <LabelPhoto
       v-if="imageUrl"
       class="max-lg:order-first max-md:order-none max-lg:w-full"
       :src="imageUrl"
       :alt="`Map of ${name}`"
       aspect="1 / 1"
-      :slot-label="`appellation map — ${name}`"
+      :placeholder="`Appellation map — ${name}`"
       :caption="`${name} within ${regionName}.`"
     />
   </section>

@@ -33,7 +33,7 @@ provide(SEG_CONTEXT, {
     role="radiogroup"
     :class="
       cn(
-        'inline-flex max-w-full overflow-x-auto rounded-md border border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md bg-sunken p-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         $attrs.class as string,
       )
     "

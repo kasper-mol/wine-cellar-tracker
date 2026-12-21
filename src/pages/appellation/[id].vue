@@ -165,9 +165,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <p v-if="!appellation" class="text-sm text-foreground/[0.55]">Appellation not found.</p>
+  <p v-if="!appellation" class="text-sm text-text-3">Appellation not found.</p>
 
-  <div v-else>
+  <div v-else class="flex flex-col gap-8">
     <Breadcrumb
       :items="[
         ...(country ? [{ label: country.name, to: `/country/${country.id}` }] : []),
@@ -201,11 +201,9 @@ onMounted(async () => {
       :split-by-style="multi"
     />
 
-    <section v-if="multi && selectedStyle" class="mt-8" aria-label="By wine style">
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3">
-        <span class="text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">
-          Wine style
-        </span>
+    <section v-if="multi && selectedStyle" aria-label="By wine style">
+      <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span class="text-[13px] font-medium text-text-3">Wine style</span>
         <Seg
           :model-value="selectedStyle"
           name="appellation-style"
@@ -240,37 +238,32 @@ onMounted(async () => {
     /> -->
 
     <section v-if="cellarEntriesShown.length">
-      <h2 class="mb-3 mt-8 font-heading text-[30px] font-normal">
+      <h2 class="mb-3 text-[26px] leading-tight">
         In your cellar<template v-if="multi && selectedStyle">
           · {{ wineStyleLabel(selectedStyle) }}</template
         >
       </h2>
-      <div class="grid grid-cols-3 gap-4 max-md:grid-cols-1">
+      <div class="grid grid-cols-3 gap-3 max-md:grid-cols-1">
         <article
           v-for="entry in cellarEntriesShown"
           :key="entry.wine.id"
-          class="flex flex-col gap-2 rounded-md border border-border p-3"
+          class="flex flex-col gap-2 rounded-lg bg-card p-3"
         >
           <PhaseMark v-if="entry.window" :phase="entry.window.phaseNow" />
-          <h3 class="font-heading text-[17px] font-semibold leading-[1.2]">
+          <h3 class="font-serif text-[17px] font-medium leading-[1.2]">
             {{ entry.wine.vintage || 'NV' }} {{ entry.wine.name }}
           </h3>
-          <p v-if="entry.wine.producer" class="text-xs italic text-foreground/[0.58]">
-            {{ entry.wine.producer }}
-          </p>
-          <p
-            v-if="multi && !entry.wine.styleKnown"
-            class="text-[10px] uppercase tracking-[0.12em] text-foreground/[0.45]"
-          >
+          <p v-if="entry.wine.producer" class="text-xs text-text-3">{{ entry.wine.producer }}</p>
+          <p v-if="multi && !entry.wine.styleKnown" class="text-[12px] text-text-3">
             Style not set
           </p>
-          <p class="num text-[11px] text-foreground/50">
+          <p class="num text-[11px] text-text-3">
             {{ formatWindow(entry.window) }} &nbsp;·&nbsp; {{ entry.wine.quantity }} bottles
           </p>
         </article>
       </div>
     </section>
 
-    <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" class="mt-8" />
+    <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" />
   </div>
 </template>

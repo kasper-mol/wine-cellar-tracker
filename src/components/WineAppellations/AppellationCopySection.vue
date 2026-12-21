@@ -39,12 +39,10 @@ const facts = computed(() =>
 </script>
 
 <template>
-  <section v-if="hasChips || facts.length || funFact" class="mt-8">
-    <div v-if="hasChips" class="flex flex-col gap-3">
+  <section v-if="hasChips || facts.length || funFact" class="flex flex-col gap-4">
+    <div v-if="hasChips" class="flex flex-col gap-3 rounded-lg bg-card p-4">
       <div v-if="signatureGrapes?.length">
-        <p class="mb-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">
-          Signature grapes
-        </p>
+        <p class="mb-1.5 text-[13px] font-medium text-text-3">Signature grapes</p>
         <div class="flex flex-wrap gap-1.5">
           <Badge v-for="grape in signatureGrapes" :key="grape" variant="outline">
             {{ grape }}
@@ -53,30 +51,26 @@ const facts = computed(() =>
       </div>
 
       <div v-if="wineStyles?.length">
-        <p class="mb-1.5 text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">Styles</p>
+        <p class="mb-1.5 text-[13px] font-medium text-text-3">Styles</p>
         <div class="flex flex-wrap gap-1.5">
           <Badge v-for="style in wineStyles" :key="style">{{ wineStyleLabel(style) }}</Badge>
         </div>
       </div>
     </div>
 
-    <dl v-if="facts.length" class="mt-6 border-t border-border">
+    <dl v-if="facts.length" class="rounded-lg bg-card p-4">
       <div
-        v-for="fact in facts"
+        v-for="(fact, index) in facts"
         :key="fact.label"
-        class="grid grid-cols-[150px_1fr] items-baseline gap-4 border-b border-border py-2.5 max-md:grid-cols-1 max-md:gap-1"
+        class="grid grid-cols-[150px_1fr] items-baseline gap-4 py-2.5 max-md:grid-cols-1 max-md:gap-1"
+        :class="index > 0 ? 'border-t border-border' : ''"
       >
-        <dt class="text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">
-          {{ fact.label }}
-        </dt>
-        <dd class="text-sm leading-[1.6] text-foreground/80">{{ fact.value }}</dd>
+        <dt class="text-[13px] font-medium text-text-3">{{ fact.label }}</dt>
+        <dd class="text-sm leading-[1.6] text-text-2">{{ fact.value }}</dd>
       </div>
     </dl>
 
-    <p
-      v-if="funFact"
-      class="mt-6 border-l-2 border-primary py-1 pl-4 text-sm italic leading-[1.7] text-foreground/[0.72]"
-    >
+    <p v-if="funFact" class="rounded-lg bg-claret-100 p-4 text-sm italic leading-[1.7] text-text-2">
       {{ funFact }}
     </p>
   </section>

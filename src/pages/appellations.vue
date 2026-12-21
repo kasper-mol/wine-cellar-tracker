@@ -14,7 +14,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useCellarHoldings } from '@/composables/useCellarHoldings'
-import { numberToWordsCapitalized } from '@/lib/numberToWords'
 import { useWineAppellationsStore } from '@/stores/wineAppellations'
 import { useWineRegionsStore } from '@/stores/wineRegions'
 import { useWineCountriesStore } from '@/stores/wineCountries'
@@ -23,7 +22,7 @@ defineOptions({
   name: 'AppellationsPage',
 })
 
-/** 654 rows of font-heading text reflow badly in one paint — grow the index. */
+/** 654 rows of serif text reflow badly in one paint — grow the index. */
 const PAGE_SIZE = 120
 
 const wineAppellationsStore = useWineAppellationsStore()
@@ -94,15 +93,12 @@ const visibleAppellations = computed(() => filteredAppellations.value.slice(0, v
 
 const lede = computed(() => {
   const tail =
-    'Names appear in their register form, including multi-synonym entries. A gold rule marks a ' +
-    'designation represented in the cellar.'
+    'Names appear in their register form, including multi-synonym entries. A held designation ' +
+    'is marked with a claret dot.'
   if (!appellations.value.length) {
     return `The protected designations are seeded from the official register. ${tail}`
   }
-  return (
-    `${numberToWordsCapitalized(appellations.value.length)} protected designations, seeded from ` +
-    `the official register. ${tail}`
-  )
+  return `${appellations.value.length} protected designations, seeded from the official register. ${tail}`
 })
 
 watch(selectedCountryId, () => {
@@ -123,85 +119,63 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div>
-    <EditorialHeader
-      kicker="The Encyclopedia · Book III"
-      title="Appellations"
-      :lede="lede"
-      :title-size="64"
-      :lede-width="62"
-    >
+  <div class="flex flex-col gap-8">
+    <EditorialHeader kicker="The Encyclopedia · Appellations" title="Appellations" :lede="lede" :lede-width="62">
       <template #controls>
-        <div
-          class="flex flex-wrap items-end gap-2 max-md:flex-col max-md:flex-nowrap max-md:items-stretch"
-        >
-          <div>
-            <p class="mb-1.5 text-xs text-foreground/70">Search</p>
-            <Input
-              v-model="searchQuery"
-              type="search"
-              placeholder="Appellation, region, country or note…"
-              class="w-[280px] max-md:w-full"
-              aria-label="Search appellations"
-            />
-          </div>
-          <div class="min-w-0">
-            <p class="mb-1.5 text-xs text-foreground/70">Country</p>
-            <Seg v-model="selectedCountryId" name="appellation-country">
-              <SegOption value="all">All</SegOption>
-              <SegOption v-for="country in countries" :key="country.id" :value="country.id">
-                {{ country.code || country.name }}
-              </SegOption>
-            </Seg>
-          </div>
-          <div>
-            <p class="mb-1.5 text-xs text-foreground/70">Region</p>
-            <Select v-model="selectedRegionId">
-              <SelectTrigger class="w-[200px] max-md:w-full">
-                <SelectValue placeholder="All regions" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All regions</SelectItem>
-                <SelectItem v-for="region in regionsForFilter" :key="region.id" :value="region.id">
-                  {{ region.name }}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+        <div class="flex flex-wrap items-end gap-2 max-md:flex-col max-md:flex-nowrap max-md:items-stretch">
+          <Input
+            v-model="searchQuery"
+            type="search"
+            placeholder="Appellation, region, country or note…"
+            class="w-[280px] max-md:w-full"
+            aria-label="Search appellations"
+          />
+          <Seg v-model="selectedCountryId" name="appellation-country">
+            <SegOption value="all">All</SegOption>
+            <SegOption v-for="country in countries" :key="country.id" :value="country.id">
+              {{ country.code || country.name }}
+            </SegOption>
+          </Seg>
+          <Select v-model="selectedRegionId">
+            <SelectTrigger class="w-[200px] max-md:w-full">
+              <SelectValue placeholder="All regions" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All regions</SelectItem>
+              <SelectItem v-for="region in regionsForFilter" :key="region.id" :value="region.id">
+                {{ region.name }}
+              </SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </template>
     </EditorialHeader>
-    <div class="rule-dbl mb-6 mt-6" />
 
-    <div v-if="visibleAppellations.length" class="grid grid-cols-2 gap-x-8 max-md:grid-cols-1">
+    <div v-if="visibleAppellations.length" class="grid grid-cols-2 gap-x-4 gap-y-1 max-md:grid-cols-1">
       <RouterLink
         v-for="appellation in visibleAppellations"
         :key="appellation.id"
         :to="{ name: 'appellation-detail', params: { id: appellation.id } }"
-        class="group block border-b border-l-2 border-border px-2 py-[9px] transition-colors hover:bg-primary/5"
-        :class="
-          heldAppellationIds.has(appellation.id) ? 'border-l-primary' : 'border-l-transparent'
-        "
+        class="group flex items-baseline gap-2 rounded-md px-3 py-2 transition-colors hover:bg-stone-100"
       >
         <span
-          class="grid grid-cols-[1fr_128px_58px] items-baseline gap-3 max-sm:flex max-sm:flex-col max-sm:gap-0.5"
-        >
-          <span
-            class="font-heading text-[18px] leading-[1.2] transition-colors group-hover:text-accent-700"
-          >
+          class="size-1.5 shrink-0 rounded-full"
+          :class="heldAppellationIds.has(appellation.id) ? 'bg-primary' : 'bg-transparent'"
+          aria-hidden="true"
+        />
+        <span class="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+          <span class="truncate text-[17px] font-serif transition-colors group-hover:text-primary">
             {{ appellation.name }}
           </span>
-          <span class="text-xs text-foreground/[0.55]">{{ appellation.regionName }}</span>
+          <span class="shrink-0 text-xs text-text-3">{{ appellation.regionName }}</span>
         </span>
       </RouterLink>
     </div>
 
-    <p v-else class="border-y border-border py-3 text-sm text-foreground/[0.55]">
-      No appellations match these filters.
-    </p>
+    <p v-else class="table-note">No appellations match these filters.</p>
 
-    <div class="mt-4 flex items-baseline gap-4">
-      <p class="text-xs text-foreground/50">
+    <div class="flex items-baseline gap-4">
+      <p class="text-xs text-text-3">
         Showing {{ visibleAppellations.length }} of {{ filteredAppellations.length }}
       </p>
       <Button

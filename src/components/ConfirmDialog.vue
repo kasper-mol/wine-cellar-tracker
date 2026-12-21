@@ -51,12 +51,12 @@ defineExpose({ confirm })
   <Dialog v-model:open="open">
     <DialogContent class="sm:max-w-md">
       <DialogHeader>
-        <DialogTitle class="font-heading text-[20px] font-semibold">{{ title }}</DialogTitle>
-        <DialogDescription class="text-sm text-foreground/[0.7]">{{ body }}</DialogDescription>
+        <DialogTitle>{{ title }}</DialogTitle>
+        <DialogDescription>{{ body }}</DialogDescription>
       </DialogHeader>
-      <DialogFooter class="flex justify-end gap-2">
+      <DialogFooter>
         <Button variant="secondary" type="button" @click="settle(false)">Cancel</Button>
-        <Button variant="destructive" type="button" @click="settle(true)">
+        <Button variant="destructive-solid" type="button" @click="settle(true)">
           {{ confirmLabel }}
         </Button>
       </DialogFooter>
