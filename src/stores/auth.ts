@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import type { User } from '@supabase/supabase-js'
 import { getSupabaseClient } from '@/lib/supabase'
 import { useMainStore } from '@/stores/main'
+import { useReferenceWinesStore } from '@/stores/referenceWines'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(null)
@@ -64,6 +65,7 @@ export const useAuthStore = defineStore('auth', () => {
         canScanLabels.value = false
         profileLoaded.value = false
         mainStore.clearWines()
+        useReferenceWinesStore().reset()
       }
     })
   }

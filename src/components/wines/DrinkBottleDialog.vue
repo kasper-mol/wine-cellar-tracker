@@ -14,7 +14,10 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Slider } from '@/components/ui/slider'
 import FeedbackBanner from '@/components/FeedbackBanner.vue'
+import TriedDialog from '@/components/wineList/TriedDialog.vue'
+import { matchCellarWine } from '@/lib/wineList/matchCellarWine'
 import { useMainStore } from '@/stores/main'
+import { useReferenceWinesStore } from '@/stores/referenceWines'
 import { useFeedback } from '@/composables/useFeedback'
 import type { UserWine } from '@/types/wines'
 
@@ -22,6 +25,28 @@ const emit = defineEmits<{ saved: [message: string] }>()
 
 const mainStore = useMainStore()
 const { feedback, setError, clearFeedback } = useFeedback()
+const referenceWinesStore = useReferenceWinesStore()
+const triedRef = ref<InstanceType<typeof TriedDialog> | null>(null)
+
+/** After a drink, offers to tick the same wine off the list of wines worth trying */
+async function suggestTried(
+  bottle: UserWine,
+  drink: { rating: number | null; notes: string | null; date_tried: string },
+) {
+  try {
+    await Promise.all([referenceWinesStore.loadAll(), referenceWinesStore.loadMarks()])
+    const match = matchCellarWine(bottle, referenceWinesStore.allWines)
+    if (!match || referenceWinesStore.marks.get(match.id)?.status === 'tried') return
+    triedRef.value?.open(
+      match.id,
+      [match.producer, match.name].filter(Boolean).join(', '),
+      drink,
+      'This looks like a wine on your list of wines worth trying. Mark it as tried?',
+    )
+  } catch {
+    // The bottle is logged; a missed suggestion is not worth an error
+  }
+}
 
 const dialogOpen = ref(false)
 const isSaving = ref(false)
@@ -87,6 +112,11 @@ async function handleSubmit() {
       `Logged ${quantity} bottle${quantity === 1 ? '' : 's'} of “${label}”.`,
     )
     dialogOpen.value = false
+    void suggestTried(wine.value, {
+      rating: rating.value[0] ?? null,
+      notes: form.tastingNotes.trim() || null,
+      date_tried: form.consumedAt,
+    })
   } catch (error) {
     setError(error, 'Failed to log the bottle.')
   } finally {
@@ -98,6 +128,7 @@ defineExpose({ open })
 </script>
 
 <template>
+  <TriedDialog ref="triedRef" />
   <Dialog v-model:open="dialogOpen">
     <DialogContent class="sm:max-w-md">
       <DialogHeader>

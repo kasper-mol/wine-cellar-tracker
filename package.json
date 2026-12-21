@@ -26,11 +26,13 @@
     "dotenv": "^17.2.3",
     "lucide-vue-next": "^0.554.0",
     "pinia": "^3.0.3",
+    "read-excel-file": "^9.3.31",
     "reka-ui": "^2.6.0",
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
     "vue": "^3.5.22",
-    "vue-router": "^4.6.3"
+    "vue-router": "^4.6.3",
+    "write-excel-file": "^4.1.21"
   },
   "devDependencies": {
     "@tsconfig/node22": "^22.0.2",
