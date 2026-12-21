@@ -3,7 +3,6 @@ import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Seg, SegOption } from '@/components/ui/seg'
 import FeedbackBanner from '@/components/FeedbackBanner.vue'
@@ -139,7 +138,7 @@ function saveNote(tag: FoodTagRecord) {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Style baseline</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Style baseline</h1>
       <p class="mt-1 text-muted-foreground">
         How each wine <strong>style</strong> sits with each food tag. This is what gives every
         appellation a recommendation, before anyone curates it individually. Pick a style, then rate
@@ -168,11 +167,11 @@ function saveNote(tag: FoodTagRecord) {
       </SegOption>
     </Seg>
 
-    <Card v-for="entry in tagsByCategory" :key="entry.id">
-      <CardHeader>
-        <CardTitle class="text-lg">{{ entry.label }}</CardTitle>
-      </CardHeader>
-      <CardContent class="divide-y divide-border/60">
+    <section v-for="entry in tagsByCategory" :key="entry.id" class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">{{ entry.label }}</h2>
+      </div>
+      <div class="divide-y divide-border/60">
         <div
           v-for="tag in entry.tags"
           :key="tag.id"
@@ -217,8 +216,8 @@ function saveNote(tag: FoodTagRecord) {
             @keyup.enter="saveNote(tag)"
           />
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <p v-if="!tags.length" class="text-sm text-muted-foreground">
       No food tags yet — add some on the Food tags page first.

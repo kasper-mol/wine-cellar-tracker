@@ -11,7 +11,7 @@ const props = defineProps<{
   <th
     :class="
       cn(
-        'border-b border-border px-2 py-2 text-left align-bottom text-[11px] font-normal uppercase tracking-[0.08em] text-muted-foreground',
+        'border-b border-border px-3 py-2 text-left align-middle whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.06em] text-text-3',
         props.class,
       )
     "

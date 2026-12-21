@@ -3,7 +3,6 @@ import { onMounted, computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Loader2 } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -186,7 +185,7 @@ function clearFilters() {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Archetype mappings</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Archetype mappings</h1>
       <p class="mt-1 text-muted-foreground">
         Every wine needs an archetype to get a computed window. Resolution order:
         <strong>appellation</strong> → <strong>region fallback</strong> → no window. Select a
@@ -197,12 +196,12 @@ function clearFilters() {
     <FeedbackBanner :feedback="feedback" />
 
     <!-- Country picker -->
-    <Card>
-      <CardHeader>
-        <CardTitle>Select country</CardTitle>
-        <CardDescription>Appellations and regions load on demand per country.</CardDescription>
-      </CardHeader>
-      <CardContent class="space-y-4">
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Select country</h2>
+        <p class="text-sm text-text-2">Appellations and regions load on demand per country.</p>
+      </div>
+      <div class="space-y-4">
         <div class="flex flex-wrap gap-2">
           <button
             v-for="c in countries"
@@ -261,8 +260,8 @@ function clearFilters() {
             Reset
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <!-- Placeholder when nothing selected -->
     <div
@@ -283,15 +282,15 @@ function clearFilters() {
 
       <template v-else>
         <!-- Appellations -->
-        <Card>
-          <CardHeader>
-            <CardTitle>Appellations</CardTitle>
-            <CardDescription>
+        <section class="rounded-lg bg-card p-5">
+          <div class="mb-4 flex flex-col gap-1">
+            <h2 class="text-[17px] font-semibold text-foreground">Appellations</h2>
+            <p class="text-sm text-text-2">
               {{ mappedAppellationCount }}/{{ appellations.length }} mapped in current view.
               Appellation mapping takes priority over region fallback.
-            </CardDescription>
-          </CardHeader>
-          <CardContent class="space-y-3">
+            </p>
+          </div>
+          <div class="space-y-3">
             <Input
               v-model="appellationSearch"
               placeholder="Search appellations…"
@@ -335,22 +334,22 @@ function clearFilters() {
                 </TableRow>
               </TableBody>
             </Table>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
         <!-- Regions -->
-        <Card>
-          <CardHeader>
-            <CardTitle>
+        <section class="rounded-lg bg-card p-5">
+          <div class="mb-4 flex flex-col gap-1">
+            <h2 class="text-[17px] font-semibold text-foreground">
               Regions
               <span class="text-base font-normal text-muted-foreground">(fallback)</span>
-            </CardTitle>
-            <CardDescription>
+            </h2>
+            <p class="text-sm text-text-2">
               {{ mappedRegionCount }}/{{ regions.length }} mapped in current view. Used when no
               appellation mapping exists.
-            </CardDescription>
-          </CardHeader>
-          <CardContent class="space-y-3">
+            </p>
+          </div>
+          <div class="space-y-3">
             <Input v-model="regionSearch" placeholder="Search regions…" class="max-w-sm" />
             <Table>
               <TableHeader>
@@ -386,8 +385,8 @@ function clearFilters() {
                 </TableRow>
               </TableBody>
             </Table>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       </template>
     </template>
   </div>

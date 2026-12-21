@@ -6,7 +6,6 @@ import type { FlavorClusterWithDescriptors, FlavorLevel } from '@/types/flavorDe
 
 const props = defineProps<{
   level: FlavorLevel
-  numeral: string
   clusters: FlavorClusterWithDescriptors[]
 }>()
 
@@ -18,31 +17,28 @@ const totalCount = computed(() =>
 </script>
 
 <template>
-  <section class="mb-12">
-    <div class="mb-1 flex flex-wrap items-baseline gap-3 border-b border-border pb-2">
-      <span class="num font-heading text-[13px] tracking-[0.16em] text-primary">{{ numeral }}</span>
-      <h2 class="font-heading text-[34px] font-normal">{{ copy.title }}</h2>
-      <span class="num ml-auto text-xs text-foreground/50">
+  <section class="mb-10">
+    <div class="mb-1 flex flex-wrap items-baseline gap-3">
+      <h2 class="text-[26px] leading-tight">{{ copy.title }}</h2>
+      <span class="num ml-auto text-xs text-text-3">
         {{ clusters.length }} clusters · {{ totalCount }} descriptors
       </span>
     </div>
-    <p class="mb-5 text-[13px] italic text-foreground/[0.62]">{{ copy.subtitle }}</p>
+    <p class="mb-5 text-[13px] italic text-text-2">{{ copy.subtitle }}</p>
 
     <div class="grid grid-cols-[220px_1fr] gap-x-10 max-lg:grid-cols-1">
       <aside class="max-lg:mb-4">
-        <p class="num mb-2 text-[11px] uppercase tracking-[0.18em] text-foreground/50">
-          Key questions
-        </p>
-        <ul class="m-0 list-none p-0 text-[13px] leading-[1.6] text-foreground/[0.7]">
+        <p class="mb-2 text-[13px] font-medium text-text-3">Key questions</p>
+        <ul class="m-0 list-none p-0 text-[13px] leading-[1.6] text-text-2">
           <li v-for="question in copy.questions" :key="question" class="mb-1">
             {{ question }}
           </li>
         </ul>
       </aside>
 
-      <div class="border-t border-border">
+      <div class="rounded-lg bg-card p-2">
         <FlavorClusterRow v-for="cluster in clusters" :key="cluster.id" :cluster="cluster" />
-        <p v-if="!clusters.length" class="py-3 text-sm italic text-foreground/[0.45]">
+        <p v-if="!clusters.length" class="py-3 text-sm italic text-text-3">
           No clusters at this level yet.
         </p>
       </div>

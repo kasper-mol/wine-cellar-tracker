@@ -1,19 +1,38 @@
 import type { Confidence, PhaseNow } from '@/types/drinkingWindow'
 
-/** Ripeness reads as one monotonic gold progression — steps from the two
- * Classical ramps, never six unrelated hues. */
+/** Each phase differs in both hue and lightness so it reads at a glance:
+ * hold is mid stone, ready soon is bottle green, at peak is claret, drink up
+ * is gold, past prime is dark stone — far enough from hold's lightness that
+ * the two don't blur together on a thin timeline bar. */
 export const PHASE_COLOR: Record<PhaseNow, string> = {
-  Hold: '#7d7979', // neutral-600
-  Approachable: '#e1ad66', // accent-400
-  'At peak': '#7d5411', // accent-700
-  'Mature — drink up': '#a06f24', // accent-600
-  'Past prime': '#9b9797', // neutral-500
+  Hold: '#b3a699', // stone-400
+  Approachable: '#6b7850', // green-500
+  'At peak': '#7a2232', // claret-600
+  'Mature — drink up': '#96692a', // gold-600
+  'Past prime': '#544940', // stone-700
+}
+
+/** Tag background + text classes — each pairing is at least 5.5:1. */
+export const PHASE_TAG_CLASS: Record<PhaseNow, string> = {
+  Hold: 'bg-stone-200 text-stone-800',
+  Approachable: 'bg-green-100 text-green-700',
+  'At peak': 'bg-claret-100 text-claret-700',
+  'Mature — drink up': 'bg-gold-100 text-gold-700',
+  'Past prime': 'bg-card text-text-3 shadow-[inset_0_0_0_1px_hsl(var(--border))]',
+}
+
+export const PHASE_DOT_CLASS: Record<PhaseNow, string> = {
+  Hold: 'bg-stone-400',
+  Approachable: 'bg-green-500',
+  'At peak': 'bg-primary',
+  'Mature — drink up': 'bg-gold-600',
+  'Past prime': 'bg-stone-700',
 }
 
 /** Display labels — the PhaseNow union itself is unchanged. */
 export const PHASE_LABEL: Record<PhaseNow, string> = {
   Hold: 'Hold',
-  Approachable: 'Approachable',
+  Approachable: 'Ready soon',
   'At peak': 'At peak',
   'Mature — drink up': 'Drink up',
   'Past prime': 'Past prime',

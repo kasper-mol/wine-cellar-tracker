@@ -10,17 +10,17 @@ withDefaults(
 </script>
 
 <template>
-  <header class="mb-4">
+  <header class="mb-6">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="mb-2 text-[11px] uppercase tracking-[0.18em] text-accent-700">{{ kicker }}</p>
-        <h1 class="font-heading text-[clamp(38px,10vw,52px)] font-normal leading-none">
+        <p class="mb-2 text-[13px] font-medium text-text-3">{{ kicker }}</p>
+        <h1 class="font-serif text-[clamp(32px,8vw,40px)] font-medium leading-tight tracking-[-0.01em]">
           {{ title }}
         </h1>
       </div>
       <slot name="actions" />
     </div>
-    <p v-if="note" class="mt-4 max-w-[58ch] text-sm leading-[1.7] text-foreground/[0.72]">
+    <p v-if="note" class="mt-3 max-w-[58ch] text-sm leading-relaxed text-text-2">
       {{ note }}
     </p>
   </header>

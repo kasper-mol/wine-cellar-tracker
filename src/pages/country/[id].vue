@@ -79,9 +79,9 @@ function navigateToRegion(regionId: string) {
 </script>
 
 <template>
-  <p v-if="!country" class="text-sm text-foreground/[0.55]">Country not found.</p>
+  <p v-if="!country" class="text-sm text-text-3">Country not found.</p>
 
-  <div v-else>
+  <div v-else class="flex flex-col gap-8">
     <Breadcrumb :items="[{ label: 'Countries', to: '/countries' }, { label: country.name }]" />
 
     <CountryOverview

@@ -41,7 +41,7 @@ const manageLinks = [
 ]
 
 const linkClass =
-  'whitespace-nowrap text-[13px] uppercase tracking-[0.06em] pb-0.5 border-b transition-colors'
+  'h-[34px] inline-flex items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors'
 
 function isActive(link: (typeof links)[number]) {
   const path = route.path
@@ -77,14 +77,16 @@ async function handleSignOut() {
 
 <template>
   <!-- Desktop: the inline text nav. -->
-  <nav class="hidden items-baseline gap-4 lg:flex">
+  <nav class="hidden items-center gap-0.5 lg:flex">
     <RouterLink
       v-for="link in links"
       :key="link.to"
       :to="link.to"
       :class="[
         linkClass,
-        isActive(link) ? 'border-primary text-primary' : 'border-transparent text-foreground/70',
+        isActive(link)
+          ? 'bg-card text-foreground shadow-sm'
+          : 'text-text-2 hover:bg-stone-100 hover:text-foreground',
       ]"
     >
       {{ link.label }}
@@ -92,16 +94,16 @@ async function handleSignOut() {
 
     <Menubar
       v-if="authStore.isAdmin || authStore.isLoggedIn"
-      class="h-auto items-baseline gap-4 space-x-0 rounded-none border-0 bg-transparent p-0 shadow-none"
+      class="h-auto items-center gap-0.5 space-x-0 rounded-none border-0 bg-transparent p-0 shadow-none"
     >
       <MenubarMenu v-if="authStore.isAdmin">
         <MenubarTrigger
           :class="[
             linkClass,
-            'cursor-pointer rounded-none px-0 font-normal data-[state=open]:bg-transparent focus:bg-transparent',
+            'cursor-pointer font-medium data-[state=open]:shadow-sm',
             manageActive
-              ? 'border-primary text-primary'
-              : 'border-transparent text-foreground/70 data-[state=open]:text-primary',
+              ? 'bg-card text-foreground shadow-sm'
+              : 'text-text-2 data-[state=open]:bg-card data-[state=open]:text-foreground hover:bg-stone-100 hover:text-foreground',
           ]"
         >
           Manage
@@ -115,9 +117,10 @@ async function handleSignOut() {
 
       <MenubarMenu v-if="authStore.isLoggedIn">
         <MenubarTrigger
-          class="cursor-pointer rounded-none border-b border-transparent px-0 pb-0.5 text-xs font-normal tracking-[0.04em] text-foreground/50 data-[state=open]:bg-transparent focus:bg-transparent"
+          class="ml-2 inline-grid size-8 cursor-pointer place-items-center rounded-full bg-claret-100 text-xs font-semibold text-claret-700 data-[state=open]:bg-claret-200"
+          :aria-label="authStore.displayName ?? 'Account'"
         >
-          {{ authStore.displayName ?? 'Account' }}
+          {{ (authStore.displayName ?? 'A')[0] }}
         </MenubarTrigger>
         <MenubarContent align="end">
           <MenubarItem disabled class="text-xs text-muted-foreground">
@@ -132,7 +135,7 @@ async function handleSignOut() {
     <RouterLink
       v-if="!authStore.isLoggedIn"
       to="/login"
-      :class="[linkClass, 'border-transparent text-foreground/70']"
+      :class="[linkClass, 'text-text-2 hover:bg-stone-100 hover:text-foreground']"
     >
       Sign in
     </RouterLink>
@@ -164,7 +167,7 @@ async function handleSignOut() {
         class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background text-foreground lg:hidden"
       >
         <div class="flex items-center justify-between border-b border-border px-4 py-3">
-          <RouterLink class="font-heading text-[23px] tracking-[0.02em]" to="/">
+          <RouterLink class="font-serif text-[21px] font-medium tracking-[-0.01em]" to="/">
             Cellar&nbsp;Tracker
           </RouterLink>
           <button
@@ -182,23 +185,14 @@ async function handleSignOut() {
             v-for="link in links"
             :key="link.to"
             :to="link.to"
-            class="flex items-baseline justify-between border-b border-border py-3.5 font-heading text-[28px] leading-none transition-colors"
+            class="flex items-baseline justify-between border-b border-border py-3.5 font-serif text-[26px] font-medium leading-none transition-colors"
             :class="isActive(link) ? 'text-primary' : 'text-foreground'"
           >
             {{ link.label }}
-            <span
-              v-if="isActive(link)"
-              class="num text-[10px] uppercase tracking-[0.16em] text-primary"
-            >
-              Here
-            </span>
           </RouterLink>
 
           <template v-if="authStore.isAdmin">
-            <p
-              class="num mb-1 mt-8 text-[11px] uppercase tracking-[0.18em]"
-              :class="manageActive ? 'text-primary' : 'text-accent-700'"
-            >
+            <p class="mb-1 mt-8 text-[13px] font-medium text-text-3" :class="manageActive && 'text-primary'">
               Manage
             </p>
             <RouterLink
@@ -206,7 +200,7 @@ async function handleSignOut() {
               :key="item.to"
               :to="item.to"
               class="border-b border-border py-2.5 text-[15px] transition-colors"
-              :class="route.path.startsWith(item.to) ? 'text-primary' : 'text-foreground/80'"
+              :class="route.path.startsWith(item.to) ? 'text-primary' : 'text-text-2'"
             >
               {{ item.label }}
             </RouterLink>
@@ -214,23 +208,15 @@ async function handleSignOut() {
 
           <div class="mt-auto pt-8">
             <template v-if="authStore.isLoggedIn">
-              <p class="text-[13px] text-foreground/80">
+              <p class="text-[13px] text-text-2">
                 {{ authStore.displayName ?? 'Account' }}
               </p>
-              <p class="mb-3 text-xs text-foreground/50">{{ authStore.user?.email }}</p>
-              <button
-                type="button"
-                class="text-[13px] uppercase tracking-[0.06em] text-primary"
-                @click="handleSignOut"
-              >
+              <p class="mb-3 text-xs text-text-3">{{ authStore.user?.email }}</p>
+              <button type="button" class="text-[13px] font-medium text-primary" @click="handleSignOut">
                 Sign out
               </button>
             </template>
-            <RouterLink
-              v-else
-              to="/login"
-              class="text-[13px] uppercase tracking-[0.06em] text-primary"
-            >
+            <RouterLink v-else to="/login" class="text-[13px] font-medium text-primary">
               Sign in
             </RouterLink>
           </div>

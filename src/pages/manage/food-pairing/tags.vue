@@ -4,7 +4,6 @@ import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Pencil, Trash2 } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Dialog,
   DialogContent,
@@ -173,7 +172,7 @@ async function removeTag(tag: FoodTagRecord) {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Food tags</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Food tags</h1>
       <p class="mt-1 text-muted-foreground">
         The vocabulary a dish is described with — proteins, seafood, cooking styles, flavours,
         cuisines. Free text is matched against each tag’s name and synonyms, so one tag covers many
@@ -183,15 +182,15 @@ async function removeTag(tag: FoodTagRecord) {
 
     <FeedbackBanner :feedback="feedback" />
 
-    <Card>
-      <CardHeader>
-        <CardTitle>Try the matcher</CardTitle>
-        <CardDescription>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Try the matcher</h2>
+        <p class="text-sm text-text-2">
           Type a dish to see how the live vocabulary reads it — exact phrases first, then typos on
           the remaining single words.
-        </CardDescription>
-      </CardHeader>
-      <CardContent class="space-y-3">
+        </p>
+      </div>
+      <div class="space-y-3">
         <Input v-model="testInput" placeholder="e.g. pan-seared salmon with a lemon butter sauce" />
         <ul v-if="testMatches.length" class="divide-y divide-border/60 text-sm">
           <li
@@ -212,27 +211,27 @@ async function removeTag(tag: FoodTagRecord) {
         <p v-else-if="testInput.trim()" class="text-sm text-muted-foreground">
           Nothing matched — this is what users would see as “couldn’t pick out any ingredients”.
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
-    <Card>
-      <CardHeader>
-        <CardTitle>Add tag</CardTitle>
-      </CardHeader>
-      <CardContent class="space-y-4">
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Add tag</h2>
+      </div>
+      <div class="space-y-4">
         <FoodTagForm :key="addKey" v-model="newForm" />
         <Button :disabled="adding" @click="addTag">{{ adding ? 'Adding…' : 'Add tag' }}</Button>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
-    <Card>
-      <CardHeader>
-        <CardTitle>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">
           All tags
           <span class="text-base font-normal text-muted-foreground">({{ tags.length }})</span>
-        </CardTitle>
-      </CardHeader>
-      <CardContent class="space-y-3">
+        </h2>
+      </div>
+      <div class="space-y-3">
         <div class="flex flex-wrap gap-3">
           <Input v-model="textFilter" placeholder="Filter by name or synonym…" class="max-w-sm" />
           <Select v-model="categoryFilter">
@@ -289,8 +288,8 @@ async function removeTag(tag: FoodTagRecord) {
             </TableRow>
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
 
   <Dialog v-model:open="editOpen">

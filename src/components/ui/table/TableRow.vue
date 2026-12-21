@@ -8,7 +8,11 @@ const props = defineProps<{
 </script>
 
 <template>
-  <tr :class="cn('transition-colors hover:bg-primary/5', props.class)">
+  <tr
+    :class="
+      cn('transition-colors hover:bg-stone-100 [&:last-child>td]:border-b-0', props.class)
+    "
+  >
     <slot />
   </tr>
 </template>

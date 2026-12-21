@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import FigureRail from '@/components/editorial/FigureRail.vue'
-import PlateFigure from '@/components/editorial/PlateFigure.vue'
+import LabelPhoto from '@/components/LabelPhoto.vue'
 import WineMapDisplay from '@/components/WineCountries/wineMapDisplay.vue'
 import { regionBlurb } from '@/content/regions'
 
@@ -33,15 +33,15 @@ const figures = computed(() => [
     <template v-if="mapKey">
       <div class="grid items-end gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <p class="mb-2 text-[11px] uppercase tracking-[0.18em] text-accent-700">
+          <p class="mb-2 text-[13px] font-medium text-text-3">
             Region overview &nbsp;·&nbsp; {{ countryName }}
           </p>
-          <h1 class="mb-4 font-heading text-[clamp(44px,12vw,72px)] font-normal leading-[0.95]">
+          <h1 class="mb-4 font-serif font-medium text-[clamp(40px,8vw,56px)] leading-[1.04] tracking-[-0.02em]">
             {{ region.name }}
           </h1>
           <p
             v-if="blurb"
-            class="max-w-[60ch] hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-foreground/80"
+            class="max-w-[60ch] hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-text-2"
           >
             {{ blurb }}
           </p>
@@ -58,27 +58,27 @@ const figures = computed(() => [
 
     <div v-else class="grid grid-cols-[1fr_440px] items-start gap-8 max-lg:flex max-lg:flex-col">
       <div>
-        <p class="mb-2 text-[11px] uppercase tracking-[0.18em] text-accent-700">
+        <p class="mb-2 text-[13px] font-medium text-text-3">
           Region overview &nbsp;·&nbsp; {{ countryName }}
         </p>
-        <h1 class="mb-4 font-heading text-[clamp(44px,12vw,72px)] font-normal leading-[0.95]">
+        <h1 class="mb-4 font-serif font-medium text-[clamp(40px,8vw,56px)] leading-[1.04] tracking-[-0.02em]">
           {{ region.name }}
         </h1>
         <p
           v-if="blurb"
-          class="mb-4 max-w-[60ch] hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-foreground/80"
+          class="mb-4 max-w-[60ch] hyphens-auto text-justify max-sm:text-left text-sm leading-[1.75] text-text-2"
         >
           {{ blurb }}
         </p>
         <FigureRail :figures="figures" orientation="horizontal" />
       </div>
 
-      <PlateFigure
+      <LabelPhoto
         class="max-lg:order-first max-md:order-none max-lg:w-full"
         :src="region.image_url"
         :alt="`Map of ${region.name}`"
         aspect="4 / 3"
-        :slot-label="`region map — ${region.name}`"
+        :placeholder="`Region map — ${region.name}`"
         :caption="`${appellationCount} appellations catalogued in ${region.name}.`"
       />
     </div>

@@ -20,10 +20,8 @@ const checked = computed(() => seg?.selected.value === props.value)
   <label
     :class="
       cn(
-        'inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap border-l border-border px-3 py-[7px] text-[13px] transition-colors first:border-l-0',
-        checked
-          ? 'text-primary shadow-[inset_0_0_0_1px_hsl(var(--primary))]'
-          : 'hover:bg-foreground/[0.07]',
+        'relative inline-flex h-[30px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] px-3 text-[13px] font-medium text-text-2 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-highlight',
+        checked ? 'bg-card text-foreground shadow-sm' : 'hover:text-foreground',
         disabled && 'pointer-events-none opacity-45',
       )
     "

@@ -1,29 +1,33 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PHASE_COLOR, PHASE_LABEL, PHASE_TITLE } from '@/lib/phase'
-import type { PhaseNow } from '@/types/drinkingWindow'
+import { cn } from '@/lib/utils'
+import { PHASE_DOT_CLASS, PHASE_LABEL, PHASE_TAG_CLASS, PHASE_TITLE } from '@/lib/phase'
+import { CONFIDENCE_TITLE } from '@/lib/phase'
+import type { Confidence, PhaseNow } from '@/types/drinkingWindow'
 
-const props = withDefaults(
-  defineProps<{
-    phase: PhaseNow
-    /** Height of the mark in px — 11 in tables and cards, 13 in section heads. */
-    size?: number
-  }>(),
-  { size: 11 },
-)
+const props = defineProps<{
+  phase: PhaseNow
+  confidence?: Confidence
+}>()
 
-const color = computed(() => PHASE_COLOR[props.phase])
+const title = computed(() => {
+  const base = PHASE_TITLE[props.phase]
+  return props.confidence ? `${base} ${CONFIDENCE_TITLE[props.confidence]}` : base
+})
 </script>
 
 <template>
-  <span class="inline-flex cursor-help items-baseline gap-1.5" :title="PHASE_TITLE[phase]">
-    <span
-      class="inline-block w-[3px] shrink-0 self-center"
-      :style="{ height: `${size}px`, background: color }"
-      aria-hidden="true"
-    />
-    <span class="text-[10px] uppercase tracking-[0.12em]" :style="{ color }">
-      {{ PHASE_LABEL[phase] }}
-    </span>
+  <span
+    :class="
+      cn(
+        'inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 text-xs font-medium',
+        PHASE_TAG_CLASS[phase],
+        confidence === 'Low' && 'opacity-70',
+      )
+    "
+    :title="title"
+  >
+    <span :class="cn('size-1.5 shrink-0 rounded-full', PHASE_DOT_CLASS[phase])" aria-hidden="true" />
+    {{ PHASE_LABEL[phase] }}
   </span>
 </template>

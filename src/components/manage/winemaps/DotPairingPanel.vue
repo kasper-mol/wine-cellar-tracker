@@ -149,7 +149,7 @@ async function clearAll() {
       </Button>
     </div>
 
-    <div v-if="proposal" class="space-y-3 border-l-2 border-primary pl-3 text-sm">
+    <div v-if="proposal" class="space-y-3 rounded-md bg-claret-100 p-3 text-sm">
       <p>
         <span class="font-medium">{{ proposal.pairs.length }}</span>
         new {{ proposal.pairs.length === 1 ? 'pair' : 'pairs' }} found.

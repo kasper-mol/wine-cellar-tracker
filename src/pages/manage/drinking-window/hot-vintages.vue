@@ -3,7 +3,6 @@ import { onMounted, reactive, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Trash2 } from 'lucide-vue-next'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -81,7 +80,7 @@ function scopeLabel(scope: string) {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Hot vintages</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Hot vintages</h1>
       <p class="mt-1 text-muted-foreground">
         Some years produce wines that mature faster than the baseline model predicts. Flagging a
         vintage as "hot" applies compression factors:
@@ -106,11 +105,11 @@ function scopeLabel(scope: string) {
     <FeedbackBanner :feedback="feedback" />
 
     <!-- Add form -->
-    <Card>
-      <CardHeader>
-        <CardTitle>Add hot vintage</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Add hot vintage</h2>
+      </div>
+      <div>
         <div class="flex flex-wrap items-end gap-3">
           <div class="space-y-2">
             <Label>Year</Label>
@@ -144,21 +143,21 @@ function scopeLabel(scope: string) {
             </Badge>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <!-- List -->
-    <Card>
-      <CardHeader>
-        <CardTitle>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">
           Current hot vintages
           <span class="text-base font-normal text-muted-foreground"
             >({{ hotVintages.length }})</span
           >
-        </CardTitle>
-        <CardDescription>Sorted newest first.</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h2>
+        <p class="text-sm text-text-2">Sorted newest first.</p>
+      </div>
+      <div>
         <Table>
           <TableHeader>
             <TableRow>
@@ -192,8 +191,8 @@ function scopeLabel(scope: string) {
             </TableRow>
           </TableBody>
         </Table>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   </div>
   <ConfirmDialog ref="confirmRef" />
 </template>

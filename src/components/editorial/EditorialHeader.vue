@@ -1,41 +1,38 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
+    /** Shown above the title as a small context line. */
     kicker?: string
     title: string
     lede?: string | null
-    /** Display size in px — the bigger it sets, the lighter it reads. */
+    /** Display size in px: 56 (lg, the default) or 40 (md). */
     titleSize?: number
     /** Measure of the lede, in characters. */
     ledeWidth?: number
   }>(),
-  { titleSize: 64, ledeWidth: 60 },
+  { titleSize: 56, ledeWidth: 60 },
 )
 </script>
 
 <template>
   <header>
-    <p v-if="kicker" class="num mb-3 text-[11px] uppercase tracking-[0.18em] text-accent-700">
-      {{ kicker }}
-    </p>
     <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-      <h1
-        class="mb-3 font-heading font-normal leading-[0.95] tracking-[-0.02em]"
-        :style="{ fontSize: `clamp(${Math.min(40, titleSize)}px, 11vw, ${titleSize}px)` }"
-      >
-        {{ title }}
-      </h1>
-      <div v-if="$slots.controls" class="mb-3 max-lg:w-full max-lg:min-w-0">
+      <div class="min-w-0">
+        <p v-if="kicker" class="mb-2 text-[13px] font-medium text-text-3">{{ kicker }}</p>
+        <h1
+          class="leading-[1.04] tracking-[-0.02em]"
+          :style="{ fontSize: `${titleSize}px` }"
+        >
+          {{ title }}
+        </h1>
+        <p v-if="lede" class="mt-3 text-[17px] leading-normal text-text-2" :style="{ maxWidth: `${ledeWidth}ch` }">
+          {{ lede }}
+        </p>
+      </div>
+      <div v-if="$slots.controls" class="flex flex-wrap items-center gap-2">
         <slot name="controls" />
       </div>
     </div>
-    <p
-      v-if="lede"
-      class="text-justify max-sm:text-left text-[15px] leading-[1.7] text-foreground/[0.78]"
-      :style="{ maxWidth: `${ledeWidth}ch` }"
-    >
-      {{ lede }}
-    </p>
     <slot />
   </header>
 </template>

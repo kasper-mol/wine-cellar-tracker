@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <td :class="cn('border-b border-border px-2 py-2 align-middle', props.class)">
+  <td :class="cn('border-b border-border p-3 align-middle', props.class)">
     <slot />
   </td>
 </template>

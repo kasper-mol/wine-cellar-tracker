@@ -381,83 +381,66 @@ async function handleSubmit(addAnother = false) {
 </script>
 
 <template>
-  <div>
-    <EditorialHeader
-      kicker="Cellar entry"
-      :title="isEditing ? 'Edit a wine' : 'Add a wine'"
-      :title-size="56"
-    />
-    <div class="rule-dbl mb-6 mt-3" />
+  <div class="flex flex-col gap-6">
+    <EditorialHeader kicker="Cellar entry" :title="isEditing ? 'Edit a wine' : 'Add a wine'" :title-size="40" />
 
     <form
-      class="grid grid-cols-[1fr_360px] items-start gap-8 max-lg:grid-cols-1"
+      class="grid grid-cols-[1fr_320px] items-start gap-6 max-lg:grid-cols-1"
       @submit.prevent="handleSubmit(false)"
     >
-      <div class="flex flex-col gap-6">
-        <fieldset class="m-0 border-0 p-0">
-          <legend
-            class="mb-3 w-full border-b border-border pb-1.5 font-heading text-[13px] uppercase tracking-[0.14em] text-accent-700"
-          >
-            The label
-          </legend>
+      <div class="flex flex-col gap-4">
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-0 bg-card p-5">
+          <legend class="mb-1 text-[13px] font-medium text-text-3">The label</legend>
           <div class="grid grid-cols-2 gap-x-4 gap-y-3 max-sm:grid-cols-1">
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Wine name
-                <span v-if="scannedFields.has('name')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('name')" class="text-primary">· from scan, check it</span>
               </Label>
               <Input v-model="form.name" placeholder="e.g. Barolo Cerequio" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Producer
-                <span v-if="scannedFields.has('producer')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('producer')" class="text-primary">· from scan, check it</span>
               </Label>
               <Input v-model="form.producer" placeholder="e.g. Roberto Voerzio" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Vintage
-                <span v-if="scannedFields.has('vintage')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('vintage')" class="text-primary">· from scan, check it</span>
               </Label>
               <Input v-model="form.vintage" type="number" placeholder="e.g. 2016 — blank for NV" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Grape(s)
-                <span v-if="scannedFields.has('grapeIds')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('grapeIds')" class="text-primary">· from scan, check it</span>
               </Label>
               <GrapeMultiSelect
                 v-model="form.grapeIds"
                 :options="grapeVarieties"
                 placeholder="— none —"
               />
-              <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">
-                From the grape library.
-              </p>
+              <p class="mt-1.5 text-[13px] text-text-3">From the grape library.</p>
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Other grape(s)
-                <span v-if="scannedFields.has('varietal')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('varietal')" class="text-primary">· from scan, check it</span>
               </Label>
               <Input v-model="form.varietal" placeholder="e.g. Rossese — comma separated" />
-              <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">
-                Free text, for grapes not in the library.
-              </p>
+              <p class="mt-1.5 text-[13px] text-text-3">Free text, for grapes not in the library.</p>
             </div>
           </div>
         </fieldset>
 
-        <fieldset class="m-0 border-0 p-0">
-          <legend
-            class="mb-3 w-full border-b border-border pb-1.5 font-heading text-[13px] uppercase tracking-[0.14em] text-accent-700"
-          >
-            Origin
-          </legend>
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-0 bg-card p-5">
+          <legend class="mb-1 text-[13px] font-medium text-text-3">Origin</legend>
           <div class="grid grid-cols-2 gap-x-4 gap-y-3 max-sm:grid-cols-1">
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Region</Label>
+              <Label class="mb-1.5 block">Region</Label>
               <Select v-model="regionSelection">
                 <SelectTrigger>
                   <SelectValue placeholder="— none —" />
@@ -471,9 +454,9 @@ async function handleSubmit(addAnother = false) {
               </Select>
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Appellation
-                <span v-if="scannedFields.has('appellationId')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('appellationId')" class="text-primary">· from scan, check it</span>
               </Label>
               <Select v-model="appellationSelection" :disabled="!form.regionId">
                 <SelectTrigger>
@@ -490,18 +473,18 @@ async function handleSubmit(addAnother = false) {
                   </SelectItem>
                 </SelectContent>
               </Select>
-              <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">
+              <p class="mt-1.5 text-[13px] text-text-3">
                 Filtered to the chosen region. Pick “— none —” for a wine outside any appellation.
               </p>
             </div>
             <div class="col-span-2 max-sm:col-span-1">
-              <Label class="mb-1.5 block text-xs text-foreground/70">Ageing archetype</Label>
+              <Label class="mb-1.5 block">Ageing archetype</Label>
               <ArchetypeSelect
                 v-model="form.archetypeId"
                 :options="archetypes"
                 :auto-label="archetypeAutoLabel"
               />
-              <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">
+              <p class="mt-1.5 text-[13px] text-text-3">
                 The ageing curve the window is built from. Left on auto it follows the appellation
                 (or region); pick one to override it — useful for a wine outside any appellation we
                 hold.
@@ -510,60 +493,50 @@ async function handleSubmit(addAnother = false) {
           </div>
         </fieldset>
 
-        <fieldset class="m-0 border-0 p-0">
-          <legend
-            class="mb-3 w-full border-b border-border pb-1.5 font-heading text-[13px] uppercase tracking-[0.14em] text-accent-700"
-          >
-            The holding
-          </legend>
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-0 bg-card p-5">
+          <legend class="mb-1 text-[13px] font-medium text-text-3">The holding</legend>
           <div class="grid grid-cols-3 gap-x-4 gap-y-3 max-sm:grid-cols-1">
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Bottles</Label>
+              <Label class="mb-1.5 block">Bottles</Label>
               <Input v-model="form.quantity" type="number" min="0" placeholder="3" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Purchase price (€)</Label>
+              <Label class="mb-1.5 block">Purchase price (€)</Label>
               <Input v-model="form.purchasePrice" type="number" step="0.01" placeholder="185.00" />
-              <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">Per bottle.</p>
+              <p class="mt-1.5 text-[13px] text-text-3">Per bottle.</p>
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Your rating</Label>
+              <Label class="mb-1.5 block">Your rating</Label>
               <Input v-model="form.rating" type="number" placeholder="optional" />
             </div>
           </div>
         </fieldset>
 
-        <fieldset class="m-0 border-0 p-0">
-          <legend
-            class="mb-3 w-full border-b border-border pb-1.5 font-heading text-[13px] uppercase tracking-[0.14em] text-accent-700"
-          >
-            Notes
-          </legend>
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-0 bg-card p-5">
+          <legend class="mb-1 text-[13px] font-medium text-text-3">Notes</legend>
           <div class="grid gap-3">
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Drink note</Label>
+              <Label class="mb-1.5 block">Drink note</Label>
               <Input v-model="form.readyToDrink" placeholder="Free text — the window is computed" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">Vivino link</Label>
+              <Label class="mb-1.5 block">Vivino link</Label>
               <Input v-model="form.vivinoLink" placeholder="https://www.vivino.com/…" />
             </div>
             <div>
-              <Label class="mb-1.5 block text-xs text-foreground/70">
+              <Label class="mb-1.5 block">
                 Producer link
-                <span v-if="scannedFields.has('producerLink')" class="text-accent-700">· from scan, check it</span>
+                <span v-if="scannedFields.has('producerLink')" class="text-primary">· from scan, check it</span>
               </Label>
               <Input v-model="form.producerLink" placeholder="https://…" />
             </div>
           </div>
         </fieldset>
 
-        <fieldset class="m-0 border-0 p-0">
-          <legend
-            class="mb-3 w-full border-b border-border pb-1.5 font-heading text-[13px] uppercase tracking-[0.14em] text-accent-700"
-          >
+        <fieldset class="m-0 flex flex-col gap-3 rounded-lg border-0 bg-card p-5">
+          <legend class="mb-1 text-[13px] font-medium text-text-3">
             Style
-            <span v-if="scannedFields.has('style')" class="text-accent-700">· from scan, check it</span>
+            <span v-if="scannedFields.has('style')" class="text-primary">· from scan, check it</span>
           </legend>
           <Seg v-model="form.style" name="wine-style">
             <SegOption v-for="style in STYLES" :key="style.value" :value="style.value">
@@ -574,7 +547,7 @@ async function handleSubmit(addAnother = false) {
 
         <FeedbackBanner :feedback="feedback" />
 
-        <div class="flex flex-wrap gap-2 border-t border-border pt-4">
+        <div class="flex flex-wrap gap-2">
           <Button type="submit" :disabled="isSaving">
             {{ isSaving ? 'Saving…' : isEditing ? 'Save changes' : 'Add to cellar' }}
           </Button>
@@ -592,44 +565,37 @@ async function handleSubmit(addAnother = false) {
         </div>
       </div>
 
-      <aside
-        class="border-l border-border pl-4 max-lg:border-l-0 max-lg:border-t max-lg:pl-0 max-lg:pt-4"
-      >
-        <p class="mb-3 text-[11px] uppercase tracking-[0.14em] text-foreground/[0.55]">
-          Computed window
-        </p>
+      <aside class="sticky top-6 rounded-lg bg-card p-5">
+        <p class="mb-3 text-[13px] font-medium text-text-3">Computed window</p>
         <template v-if="computedWindow">
-          <p class="num font-heading text-[38px] leading-none">
+          <p class="num font-serif text-[36px] font-medium leading-none">
             {{ computedWindow.enter }}–{{ computedWindow.drinkBy }}
           </p>
-          <p class="mb-4 mt-1.5 text-xs text-foreground/[0.58]">
+          <p class="mb-4 mt-1.5 text-xs text-text-2">
             ±{{ computedWindow.uncertaintyYears }} years &nbsp;·&nbsp; confidence
             {{ computedWindow.confidence }}
           </p>
           <div class="mb-4">
             <PhaseMark :phase="computedWindow.phaseNow" />
           </div>
-          <p
-            v-if="computedWindow.notes.length"
-            class="text-justify max-sm:text-left text-[13px] leading-[1.7] text-foreground/[0.72]"
-          >
+          <p v-if="computedWindow.notes.length" class="text-[13px] leading-[1.7] text-text-2">
             {{ computedWindow.notes.join(' ') }}
           </p>
         </template>
-        <p v-else class="text-[13px] leading-[1.7] text-foreground/[0.72]">
+        <p v-else class="text-[13px] leading-[1.7] text-text-2">
           No window yet — choose a region or appellation with a mapped archetype, pick an ageing
           archetype yourself, or enter a published critic window below.
         </p>
 
         <hr class="my-4 h-px border-0 bg-border" />
 
-        <Label class="mb-1.5 block text-xs text-foreground/70">Critic window (override)</Label>
+        <Label class="mb-1.5 block">Critic window (override)</Label>
         <div class="flex items-center gap-2">
           <Input v-model="form.criticStart" type="number" placeholder="from" />
-          <span class="text-foreground/45">–</span>
+          <span class="text-text-3">–</span>
           <Input v-model="form.criticEnd" type="number" placeholder="to" />
         </div>
-        <p class="mt-1.5 text-[11px] leading-[1.5] text-foreground/[0.52]">
+        <p class="mt-1.5 text-[13px] text-text-3">
           A published wine-specific window. When set, it overrides the computed estimate.
         </p>
       </aside>

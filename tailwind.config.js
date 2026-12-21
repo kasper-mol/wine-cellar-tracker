@@ -7,6 +7,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        // Legacy faces: still read by pages the redesign hasn't reached yet.
         heading: ['"Cormorant Garamond"', 'system-ui', 'serif'],
         body: ['Lora', 'system-ui', 'serif'],
       },
@@ -32,11 +35,10 @@ export default {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))',
         },
-        // The accent ramp. DEFAULT is the lightest tint so any leftover
-        // shadcn `bg-accent` hover stays a tint; the gold itself is `primary`.
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
+          // Legacy tint ramp: still read by pages pending their own pass.
           100: '#fff3e4',
           200: '#ffe3bf',
           300: '#facb8d',
@@ -47,6 +49,7 @@ export default {
           800: '#5a3b0a',
           900: '#3a270d',
         },
+        // Legacy neutral ramp: still read by pages pending their own pass.
         neutral: {
           100: '#f8f4f4',
           200: '#eae7e7',
@@ -66,23 +69,46 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        'text-2': 'hsl(var(--text-2))',
+        'text-3': 'hsl(var(--text-3))',
+        sunken: 'hsl(var(--sunken))',
+        'border-strong': 'hsl(var(--border-strong))',
+        highlight: 'hsl(var(--highlight))',
+        claret: {
+          100: 'hsl(var(--claret-100))',
+          200: 'hsl(var(--claret-200))',
+          400: 'hsl(var(--claret-400))',
+          500: 'hsl(var(--claret-500))',
+          600: 'hsl(var(--claret-600))',
+          700: 'hsl(var(--claret-700))',
+          800: 'hsl(var(--claret-800))',
+        },
+        gold: {
+          100: 'hsl(var(--gold-100))',
+          200: 'hsl(var(--gold-200))',
+          500: 'hsl(var(--gold-500))',
+          600: 'hsl(var(--gold-600))',
+          700: 'hsl(var(--gold-700))',
+        },
+        green: {
+          100: 'hsl(var(--green-100))',
+          200: 'hsl(var(--green-200))',
+          500: 'hsl(var(--green-500))',
+          600: 'hsl(var(--green-600))',
+          700: 'hsl(var(--green-700))',
+        },
+        stone: {
+          100: 'hsl(var(--stone-100))',
+          200: 'hsl(var(--stone-200))',
+          300: 'hsl(var(--stone-300))',
+          400: 'hsl(var(--stone-400))',
+          500: 'hsl(var(--stone-500))',
+          600: 'hsl(var(--stone-600))',
+          700: 'hsl(var(--stone-700))',
+          800: 'hsl(var(--stone-800))',
+        },
       },
-      // Classical's spacing scale (density 1.15×).
-      spacing: {
-        1: '4.6px',
-        2: '9.2px',
-        3: '13.8px',
-        4: '18.4px',
-        6: '27.6px',
-        8: '36.8px',
-      },
-      borderRadius: {
-        lg: '7px',
-        md: '4px',
-        sm: '2px',
-        xl: '7px',
-        '2xl': '7px',
-      },
+      borderRadius: { sm: '6px', md: '8px', lg: '12px', xl: '16px' },
       boxShadow: {
         sm: 'var(--shadow-sm)',
         DEFAULT: 'var(--shadow-sm)',

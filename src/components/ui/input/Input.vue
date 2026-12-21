@@ -25,7 +25,7 @@ function onInput(event: Event) {
     :value="modelValue ?? ''"
     :class="
       cn(
-        'flex min-h-9 w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm caret-primary transition-colors placeholder:text-foreground/45 hover:border-foreground/45 focus-visible:border-primary focus-visible:outline-offset-0 disabled:cursor-not-allowed disabled:opacity-45',
+        'h-10 w-full rounded-md border border-input bg-card px-3 text-[15px] text-foreground caret-primary transition-colors placeholder:text-text-3 hover:border-border-strong focus-visible:border-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-claret-100 aria-[invalid=true]:border-destructive disabled:cursor-not-allowed disabled:opacity-45',
         $attrs.class as string,
       )
     "

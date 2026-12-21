@@ -82,9 +82,9 @@ function navigateToAppellation(appellationId: string) {
 </script>
 
 <template>
-  <p v-if="!region" class="text-sm text-foreground/[0.55]">Region not found.</p>
+  <p v-if="!region" class="text-sm text-text-3">Region not found.</p>
 
-  <div v-else>
+  <div v-else class="flex flex-col gap-8">
     <Breadcrumb
       :items="[
         { label: 'Countries', to: '/countries' },
@@ -108,6 +108,6 @@ function navigateToAppellation(appellationId: string) {
       @select-appellation="navigateToAppellation"
     />
 
-    <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" class="mt-8" />
+    <VintageRatingsTable v-if="vintageSources.length" :data="vintageSources" />
   </div>
 </template>

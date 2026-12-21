@@ -4,7 +4,6 @@ import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
 import { ArrowLeft, Trash2 } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
@@ -133,7 +132,7 @@ async function removePreset(preset: DishPresetRecord) {
     </div>
 
     <div>
-      <h1 class="text-3xl font-semibold tracking-tight">Quick picks</h1>
+      <h1 class="font-serif text-[32px] font-medium leading-tight tracking-[-0.01em]">Quick picks</h1>
       <p class="mt-1 text-muted-foreground">
         The tappable dishes on the pairing page (“Grilled salmon”, “Margherita pizza”). A quick pick
         is only a named bundle of food tags — it has no matching logic of its own, so the pairing
@@ -143,11 +142,11 @@ async function removePreset(preset: DishPresetRecord) {
 
     <FeedbackBanner :feedback="feedback" />
 
-    <Card>
-      <CardHeader>
-        <CardTitle>Add quick pick</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <section class="rounded-lg bg-card p-5">
+      <div class="mb-4 flex flex-col gap-1">
+        <h2 class="text-[17px] font-semibold text-foreground">Add quick pick</h2>
+      </div>
+      <div>
         <div class="flex flex-wrap items-end gap-3">
           <div class="space-y-2">
             <Label>Label</Label>
@@ -160,11 +159,11 @@ async function removePreset(preset: DishPresetRecord) {
           </div>
           <Button :disabled="adding || !newLabel.trim()" @click="addPreset">Add</Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
-    <Card v-for="preset in dishPresets" :key="preset.id">
-      <CardContent class="space-y-3 pt-6">
+    <section v-for="preset in dishPresets" :key="preset.id" class="rounded-lg bg-card p-5">
+      <div class="space-y-3 pt-6">
         <div class="flex flex-wrap items-end gap-3">
           <div class="space-y-2">
             <Label>Label</Label>
@@ -245,8 +244,8 @@ async function removePreset(preset: DishPresetRecord) {
             </div>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
 
     <p v-if="!dishPresets.length" class="text-sm text-muted-foreground">No quick picks yet.</p>
   </div>

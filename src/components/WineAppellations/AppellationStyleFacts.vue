@@ -29,20 +29,21 @@ const rows = computed(() =>
 <template>
   <dl
     v-if="rows.length || facts.grapes.length"
-    class="m-0 border-b border-border"
+    class="m-0 mt-4 rounded-lg bg-card p-4"
     :aria-label="`${wineStyleLabel(style)} wine`"
   >
     <div
-      v-for="row in rows"
+      v-for="(row, index) in rows"
       :key="row.label"
-      class="grid grid-cols-[150px_1fr] items-baseline gap-4 border-t border-border py-2.5 max-md:grid-cols-1 max-md:gap-1"
+      class="grid grid-cols-[150px_1fr] items-baseline gap-4 py-2.5 max-md:grid-cols-1 max-md:gap-1"
+      :class="index > 0 ? 'border-t border-border' : ''"
     >
-      <dt class="text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">
+      <dt class="text-[13px] font-medium text-text-3">
         {{ row.label }}
       </dt>
-      <dd class="text-sm leading-[1.6] text-foreground/80">
+      <dd class="text-sm leading-[1.6] text-text-2">
         {{ row.value }}
-        <span v-if="row.shared" class="ml-1 text-[11px] italic text-foreground/[0.45]">
+        <span v-if="row.shared" class="ml-1 text-[11px] italic text-text-3">
           · written for the appellation as a whole
         </span>
       </dd>
@@ -50,14 +51,13 @@ const rows = computed(() =>
 
     <div
       v-if="facts.grapes.length"
-      class="grid grid-cols-[150px_1fr] items-baseline gap-4 border-t border-border py-2.5 max-md:grid-cols-1 max-md:gap-1"
+      class="grid grid-cols-[150px_1fr] items-baseline gap-4 py-2.5 max-md:grid-cols-1 max-md:gap-1"
+      :class="rows.length > 0 ? 'border-t border-border' : ''"
     >
-      <dt class="text-[10px] uppercase tracking-[0.12em] text-foreground/[0.52]">
-        Signature grapes
-      </dt>
+      <dt class="text-[13px] font-medium text-text-3">Signature grapes</dt>
       <dd class="m-0 flex flex-wrap items-center gap-1.5">
         <Badge v-for="grape in facts.grapes" :key="grape" variant="outline">{{ grape }}</Badge>
-        <span v-if="facts.grapesAreShared" class="text-[11px] italic text-foreground/[0.45]">
+        <span v-if="facts.grapesAreShared" class="text-[11px] italic text-text-3">
           · all styles
         </span>
       </dd>
