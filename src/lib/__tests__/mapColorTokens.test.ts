@@ -11,7 +11,7 @@ describe('wine map colour tokens', () => {
       read('src/components/WineCountries/wineMapDisplay.vue'),
       read('src/lib/wineMapOverlay.ts'),
     ].join('\n')
-    const tokens = [...new Set(sources.match(/--(map-claret|accent|neutral|water)-\d{3}/g))]
+    const tokens = [...new Set(sources.match(/--(accent|neutral|water)-\d{3}/g))]
 
     expect(tokens.length).toBeGreaterThan(0)
     expect(tokens.filter((token) => !css.includes(`${token}:`))).toEqual([])

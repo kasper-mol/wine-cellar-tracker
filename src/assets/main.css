@@ -75,13 +75,16 @@
      * Remove each as its last reader is migrated. */
     --font-heading: 'Cormorant Garamond', system-ui, serif;
     --font-body: 'Lora', system-ui, serif;
-    /* Map areas and place dots: the claret ramp as hex, because the highlight tint is computed
-     * from it. */
-    --map-claret-100: #f7e9ea;
-    --map-claret-200: #ebccd0;
-    --map-claret-400: #b0545f;
-    --map-claret-500: #912b3b;
-    --map-claret-700: #611a28;
+    /* Map areas and place dots; hex, because the highlight tint is computed from them. */
+    --accent-100: #fff3e4;
+    --accent-200: #ffe3bf;
+    --accent-300: #facb8d;
+    --accent-400: #e1ad66;
+    --accent-500: #c28d41;
+    --accent-600: #a06f24;
+    --accent-700: #7d5411;
+    --accent-800: #5a3b0a;
+    --accent-900: #3a270d;
     --neutral-100: #f8f4f4;
     --neutral-200: #eae7e7;
     --neutral-300: #d7d3d3;
